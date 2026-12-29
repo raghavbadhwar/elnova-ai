@@ -40,7 +40,7 @@ python3.12 -m venv .venv
 export ELNOVA_ORIGIN=http://127.0.0.1:8080
 export ELNOVA_RECORDS="$HOME/elnova-records"
 mkdir -p -m 700 "$ELNOVA_RECORDS"
-.venv/bin/gunicorn --bind 127.0.0.1:8080 --workers 1 --threads 4 --timeout 60 runtime.web:app
+.venv/bin/gunicorn --bind 127.0.0.1:8080 --workers 1 --threads 4 --timeout 60 --no-control-socket runtime.web:app
 ```
 
 Replace the loopback origin with the public HTTPS origin behind the proxy. The existing `preview.py` remains for local development only.

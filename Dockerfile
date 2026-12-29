@@ -10,4 +10,4 @@ COPY runtime/model/ runtime/model/
 COPY runtime/web.py runtime/desk.py runtime/leads.py runtime/service.py runtime/hear.py runtime/
 USER 10001:10001
 EXPOSE 8080
-CMD ["sh", "-c", "exec gunicorn --bind 0.0.0.0:${PORT} --workers 1 --threads 4 --timeout 60 runtime.web:app"]
+CMD ["sh", "-c", "exec gunicorn --bind 0.0.0.0:${PORT} --workers 1 --threads 4 --timeout 60 --no-control-socket runtime.web:app"]
