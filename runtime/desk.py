@@ -37,7 +37,7 @@ REPLIES={
  'meeting':('The introductory call is free and lasts 30 minutes. You can propose a time to Elnova or try a practice slot. Which would you like?', 'meeting'),
  'cost':('The first 30 minutes are free. A build is quoted after scoping. The optional paid audit is credited in full if you proceed with the build. Would you like to discuss a quote?', 'request'),
  'audit':('An audit usually takes two to three weeks. It maps delays, estimates cost and recommends what to test. With a clear brief you can ask for a direct quote.', 'audit'),
- 'privacy':('This practice conversation stays on this device. Please use fictional details. In a project, access and retention must be agreed before connecting your tools.', 'privacy'),
+ 'privacy':('The website server processes this practice conversation. Please use fictional details. In a project, access and retention must be agreed before connecting your tools.', 'privacy'),
  'failure':('If availability cannot be verified, the request stays pending. A person checks the source record before retrying. Want to try an outage?', 'failure'),
  'integrations':('Which system do you use? A specialist needs to check its permissions, availability and duplicate handling before promising a connection.', 'request'),
  'impact':('Start with your monthly enquiry volume and what happens to missed requests. The calculator compares assumptions, without guaranteeing a return.', 'impact'),

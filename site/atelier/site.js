@@ -106,7 +106,7 @@
   notes.append($('rvBriefLabel'))
   notes.hidden=true
   const previewNotice=document.createElement('p')
-  previewNotice.textContent='Local preview · Use fictional contact details only.'
+  previewNotice.textContent='Preview · Use fictional contact details only.'
   previewNotice.hidden=true
   notes.before(previewNotice)
   function recap(d){
@@ -171,7 +171,7 @@
       fillTopics(topic)
       if(topic!==task)dialog.querySelector('.include').hidden=true
       $('callTopics').hidden=plan
-      $('callHint').textContent=plan?'Your pilot plan will be included for review.':'We’ll identify one test and the tools it needs. Use fictional details in this local preview.'
+      $('callHint').textContent=plan?'Your pilot plan will be included for review.':'We’ll identify one test and the tools it needs. Use fictional details in this preview.'
       const now=new Date()
       $('preferred').min=new Date(+now-now.getTimezoneOffset()*60000).toISOString().slice(0,10)
       $('timezone').textContent='Time zone · '+zone+'. Leave both date and time empty to arrange by email.'

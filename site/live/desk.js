@@ -147,7 +147,7 @@
     $('dialogue').replaceChildren()
     setBusy(false)
     bubble('I’m Elnova’s AI receptionist. '+greetings[industry.value])
-    status.textContent='Local AI · Use fictional details. Microphone clips stay on this device.'
+    status.textContent='Use fictional details. The website server processes questions and microphone clips.'
     prompts()
   }
   function fitKeyboard(){

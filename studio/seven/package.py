@@ -7,7 +7,7 @@ import sys
 root=Path('studio/seven')
 archive=root/'Elnova-AI.zip'
 files=[Path(s) for s in (root/'manifest.txt').read_text().splitlines()]
-assert all(f.is_file() and not f.is_symlink() and not f.is_absolute() and '..' not in f.parts and not any(p.startswith('.') for p in f.parts) and f.suffix not in ('.sqlite3','.env','.db') for f in files)
+assert all(f.is_file() and not f.is_symlink() and not f.is_absolute() and '..' not in f.parts and (f==Path('.dockerignore') or not any(p.startswith('.') for p in f.parts)) and f.suffix not in ('.sqlite3','.env','.db') for f in files)
 with ZipFile(archive.with_suffix('.tmp'),'w',ZIP_DEFLATED) as z:
     for f in files:z.write(f)
 with ZipFile(archive.with_suffix('.tmp')) as z,TemporaryDirectory() as tmp:

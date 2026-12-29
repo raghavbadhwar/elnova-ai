@@ -37,39 +37,49 @@ def handle(request):
         return send({},403)
     try:
         size=int(request.headers.get('Content-Length','-1'))
-        audio=request.path=='/practice/listen'
+    except ValueError:
+        return send({},400)
+    send(*dispatch(request.path, size, request.headers.get_content_type(), request.rfile.read))
+
+
+def dispatch(path, size, content_type, read):
+    def send(data, status=200):
+        return data, status
+
+    try:
+        audio=path=='/practice/listen'
         expected='application/octet-stream' if audio else 'application/json'
-        limit=520000 if audio else (32768 if request.path=='/enquiry' else 4096)
-        if not 0<size<=limit or request.headers.get_content_type()!=expected:
+        limit=520000 if audio else (32768 if path=='/enquiry' else 4096)
+        if not 0<size<=limit or content_type!=expected:
             return send({},400)
-        raw=request.rfile.read(size)
+        raw=read(size)
         if audio:
             if len(raw)%2:return send({},400)
             return send({'text':listen(raw)})
         data=json.loads(raw)
         if not isinstance(data,dict):raise ValueError()
-        if request.path in ('/enquiry','/event','/review-status'):
+        if path in ('/enquiry','/event','/review-status'):
             store=inbox(Path(os.getenv('ELNOVA_RECORDS',ROOT)))
-            if request.path=='/review-status':
+            if path=='/review-status':
                 status=store.review_status(data)
                 return send({'status':status}) if status else send({},404)
-            if request.path=='/event':
+            if path=='/event':
                 store.count(data)
                 return send({})
             reference=store.submit(data)
             return send({'reference':reference}) if reference else send({},409)
-        if request.path=='/practice/ask':
+        if path=='/practice/ask':
             return send(answer(data['text'],data['sector'],data.get('previous','')))
-        if request.path=='/calendar/times':
+        if path=='/calendar/times':
             return send({'times':calendar(False).upcoming(public=True),'practice':False})
-        if request.path=='/calendar/reserve':
+        if path=='/calendar/reserve':
             receipt=calendar(False).reserve(data['ref'],data['start'],data['sector'],data['approved'],data['name'],data['email'])
             return send(receipt or {},200 if receipt else 409)
-        if request.path=='/practice/times':
+        if path=='/practice/times':
             return send({'times':calendar().open_times(),'practice':True})
-        if request.path=='/practice/reserve':
+        if path=='/practice/reserve':
             receipt=calendar().reserve(data['ref'],data['start'],data['sector'],data['approved'])
             return send(receipt or {},200 if receipt else 409)
-        send({},404)
-    except (KeyError,TypeError,ValueError,AttributeError):send({},400)
-    except Exception:send({},503)
+        return send({},404)
+    except (KeyError,TypeError,ValueError,AttributeError):return send({},400)
+    except Exception:return send({},503)

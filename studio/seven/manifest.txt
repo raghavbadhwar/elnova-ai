@@ -416,3 +416,13 @@ studio/signature/pricing-scroll.cjs
 studio/unified/pricing-1040.jpg
 studio/unified/questions-1040.jpg
 studio/signature/pricing-stages.cjs
+AGENTS.md
+DEPLOY.md
+Dockerfile
+compose.yaml
+deploy.in
+deploy-requirements.txt
+runtime/web.py
+runtime/test_web.py
+verify_deploy.py
+.dockerignore

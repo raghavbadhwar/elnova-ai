@@ -1,5 +1,14 @@
 # Elnova AI studio
 
+## Deploy the existing website
+
+Start with [the deployment guide](DEPLOY.md). AI agents should read [AGENTS.md](AGENTS.md). The root Dockerfile includes the complete generated website and its same-origin Python API. No frontend build is required.
+
+```sh
+docker compose up --build --wait
+python3 verify_deploy.py http://127.0.0.1:8080
+```
+
 ## Current local edition
 
 Read [the upgrade notes and verification guide](studio/seven/NOTES.md) and [the CRM setup guide](runtime/CRM.md). The public site and private console run separately. Use Python with the dependency in runtime/crm-requirements.txt for the console. For first sign-in generate a private invitation in your own terminal with `python3 -B runtime/owner.py invite`.

@@ -95,7 +95,7 @@ def privacy_map():
     return '''<section class="wrap dataMap" aria-label="Your choices on this site">
     <div><small>01 / On your device</small><h2>Design a pilot</h2><p>Inputs stay on the page. Downloading a plan saves a copy on your device.</p></div>
     <div><small>02 / Your decision</small><h2>Review an enquiry</h2><p>Choosing “Discuss my plan” adds a summary to your call request. Review the figures before sending or saving a copy.</p></div>
-    <div><small>03 / With Elnova</small><h2>Send an enquiry</h2><p>Submit to the local preview inbox or choose email or the separate form. A draft alone does not book a call.</p></div></section>'''
+    <div><small>03 / With Elnova</small><h2>Send an enquiry</h2><p>Submit to the website inbox or choose email or the separate form. A draft alone does not book a call.</p></div></section>'''
 
 def walkthrough(k):
     examples=[
