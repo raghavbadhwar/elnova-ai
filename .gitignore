@@ -1,0 +1,18 @@
+# Local CRM records, settings and backups
+*.sqlite*
+*.db
+*.db-*
+.env*
+*.pem
+*.key
+runtime/.before-*
+.venv/
+__pycache__/
+.DS_Store
+node_modules/
+*.zip
+# Unreleased studies and local work. Add new reviewed studio files explicitly.
+/Kai-V3-V4.jpg
+/site/concepts/
+/site/studies/
+/studio/*

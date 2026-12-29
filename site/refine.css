@@ -1,0 +1,66 @@
+/* Shared surfaces */
+#taskPreview{margin-top:8px;order:1;min-height:44px;font-size:16px}
+.rvNext{margin:16px 0;background:#eef5ff;padding:16px 18px;border-radius:16px;color:#183b78}
+#opportunity .rvNext p{margin:6px 0 0;color:#243955}
+.rvNext h3{font:550 17px var(--sans)}
+.reviewDock,.swipeNav{display:none}
+body main .detailTitle:has(.flowSketch):after{display:none}
+.flowSketch{background:linear-gradient(140deg,#fbfdff,#eaf0ff99);border:1px solid #dce2f0;border-radius:26px;padding:20px;box-shadow:inset 0 1px white,0 12px 40px #314f9212}
+.traceArt{height:112px;position:relative;display:grid;place-items:center;background:var(--line-art) center/100% 100% no-repeat}
+.traceArt svg{position:relative;z-index:1;background:linear-gradient(135deg,#fff,#e3ebff);width:74px;height:74px;border:2px solid white;border-radius:24px;box-shadow:0 8px 20px #27357026;padding:16px;fill:none;stroke:#294a9a;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.flowSketch [role=group]{position:relative;display:grid;grid-template-columns:repeat(3,1fr);border-radius:24px;background:#e2e8f6;isolation:isolate;padding:3px;margin-top:10px}
+.flowSketch [role=group]:before{content:'';position:absolute;inset:3px auto 3px 3px;width:calc((100% - 6px)/3);background:white;border-radius:22px;box-shadow:0 2px 6px #1a275314;transform:translateX(calc(100% * var(--node)));z-index:-1}
+.flowSketch button{min-height:44px;color:#354053;font:500 14px var(--sans);cursor:pointer;border-radius:30px}
+.flowSketch button[aria-pressed=true]{color:#1c449e}
+body main .flowSketch p{margin:16px 4px 0;font:400 15px/1.45 var(--sans);letter-spacing:normal;color:#36415b;min-height:7.3em}
+.flowSketch strong{display:block;margin-bottom:4px;color:#14203b;font-size:17px}
+@media(min-width:1000px){
+ body main .detailTitle:has(.flowSketch){position:relative;padding-right:34%;min-height:475px}
+ .flowSketch{position:absolute;right:0;width:35%;top:70px}
+}
+@media(max-width:999px){
+ body main .detailTitle:has(.flowSketch){padding-right:0}
+ .flowSketch{margin-top:22px;padding:14px}
+ .traceArt{height:88px}
+ body main .flowSketch p{min-height:5.7em}
+}
+@media(max-width:760px){
+ body.p1 main .sectorGrid{display:flex;align-items:start;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;scrollbar-width:none;padding:4px 0 12px}
+ body.p1 main .sectorGrid .sectorCard{flex:0 0 90%;scroll-snap-align:start;min-width:0}
+ body.p1 main .sectorGrid .scene{aspect-ratio:1.55}
+ body.p1 main .sectorGrid .sectorCard>div{display:flex;gap:5px;flex-wrap:wrap}
+ body.p1 main .sectorGrid .sectorCard>div a{min-height:44px;font-size:13px}
+ .swipeNav{display:flex;align-items:center;gap:10px;margin:0 0 8px;justify-content:flex-end}
+ .swipeNav output{font:12px var(--mono);color:#354265}
+ .swipeNav button{height:44px;width:44px;border-radius:50%;background:white;border:1px solid #d8dfec;cursor:pointer;font-size:18px}
+ body main .sectors:has(.swipeNav) h2.label{margin:0}
+ .reviewDock:not([hidden]){display:block;position:fixed;bottom:max(10px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:8;background:#111729f5;box-shadow:0 4px 18px #18223d29,inset 0 1px 1px #fff5;border:1px solid white;color:white;border-radius:32px;min-height:48px;font:500 15px var(--sans);padding:0 19px;white-space:nowrap}
+ body:has(dialog[open],header.open) .reviewDock{display:none}
+ #taskPreview{margin:0}
+}
+@media(prefers-reduced-motion:no-preference){
+ .flowSketch [role=group]:before{transition:transform .32s cubic-bezier(.2,.7,.2,1)}
+ .traceArt path{stroke-dasharray:240;animation:traceInk 1.25s ease-out both}
+ .traceArt{animation:sketchIn .9s ease-out both}
+ .flowSketch:focus-within .traceArt svg{transform:translateY(-4px) rotate(-4deg)}
+ .traceArt svg{transition:transform .38s}
+ @keyframes traceInk{from{stroke-dashoffset:240}to{stroke-dashoffset:0}}
+ @keyframes sketchIn{from{opacity:.35;transform:scale(.92)}}
+ html:not([data-motion="paused"]) main>section:first-child{animation:sceneIn .28s ease-out}
+ @keyframes sceneIn{from{opacity:.78}}
+ .reviewDock:not([hidden]){animation:dockIn .25s ease-out both}
+ @keyframes dockIn{from{opacity:0;translate:0 7px}}
+}
+@media print{.reviewDock,.swipeNav{display:none!important}.rvNext{break-inside:avoid}}
+@media(min-width:1000px){
+ body main .detailTitle .flowSketch{top:94px}
+ body main .detailTitle:has(.flowSketch){min-height:515px}
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+ main .btn{transition:translate .2s ease,box-shadow .25s ease,background-color .25s}
+ main .btn:hover{box-shadow:0 8px 20px #1b2b572b,inset 0 1px 2px #ffffff55}
+}
+@media print{
+ #opportunity .rvNext{margin:6px 0;padding:8px}
+ #opportunity .rvNext p{font-size:13px}
+}

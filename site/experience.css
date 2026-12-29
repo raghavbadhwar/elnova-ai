@@ -1,0 +1,108 @@
+/* Inner pages. Keep colour on the industry and its interactive controls. */
+.p32 main { --accent:#65452e; --wash:#f1e8dc; --tint:sepia(.25) contrast(1.04) }
+.p33 main { --accent:#183f36; --wash:#e4ede7; --tint:sepia(.16) hue-rotate(36deg) }
+.p31 main { --accent:#12465d; --wash:#e4f1f6; --tint:sepia(.22) hue-rotate(149deg) }
+body:not(.p1) main {
+  --lift:0 2px 5px #131e2d08, 0 16px 36px -14px #131e2d26;
+  --raised:inset 0 1px 1px #ffffff66, inset 0 -1px 2px #0002, 0 3px 6px #131e2d1c;
+  --recessed:inset 0 2px 4px #151f2910, 0 1px 1px #fffc;
+  --panel:clamp(16px,1.7vw,26px);
+  --rule:#17202930;
+}
+body:not(.p1) main :is(.intro,.title,.detailTitle,.articleTop) h1 {
+  font-weight:450;
+  letter-spacing:-.05em;
+  text-wrap:balance;
+}
+body:not(.p1) main :is(.plate,.markets img,.sectorHead img) {
+  border-radius:var(--panel);
+  box-shadow:var(--lift);
+}
+body:not(.p1) main :is(.contact h2,.invitation h2,.band h2,.split>h2,.articleTop h1),
+.p7 .digest>a:first-child h2, .p8 .row strong, #quiz .intro h1,
+.sectorHead h1, .dayNews h3, #studio h3, .calc-intro h2, .trial h2 {
+  font-family:var(--display);
+  font-weight:400;
+  letter-spacing:-.022em;
+  line-height:1.04;
+}
+body:not(.p1) main .contact { background:radial-gradient(ellipse at 95% 0%, #37424e, transparent 68%),#111210 }
+body:not(.p1) main .btn { box-shadow:var(--raised) }
+body:not(.p1) main :is(.go,.row,.serviceLink) { text-underline-offset:5px }
+.p8 .row strong { font-size:clamp(30px,2.8vw,46px) }
+.p8 .row .num { color:#5a6375; font-size:14px; padding-top:.35em }
+.p8 .row:hover { background:linear-gradient(100deg,transparent,#e7ecf3 58%,transparent) }
+#quiz label { border:1px solid var(--rule); border-radius:16px; margin-block:9px; background:white }
+#quiz label:has(:checked), #quiz .journey .answered { background:#222d46; box-shadow:var(--raised) }
+#quiz label:hover { border-color:#222d46 }
+#quiz .journey .current { background:#dae6fb; outline-color:#3949ab }
+
+/* The panoramic photographs share a crop on desktop and a closer one on phones. */
+.sectorHead h1 { font-size:clamp(48px,6vw,96px); color:var(--accent) }
+.sectorHead img { filter:var(--tint); aspect-ratio:5.3 }
+.sectorHead .crumb>span { font:14px/1.45 var(--mono); color:var(--accent) }
+.sectorHead .btn, .trial .btn, #calculator .btn { background:var(--accent) }
+.sectorHead .actions .go, .package[open] summary, .productTitle { color:var(--accent) }
+.productTitle h1 { font-size:clamp(23px,2.4vw,40px); letter-spacing:-.045em }
+.productTitle a { display:inline-flex; align-items:center; min-height:44px }
+.dayMode button[aria-pressed=false] { background:var(--wash) }
+.day, #studio, .simulation .console, .calc-paper {
+  border-radius:var(--panel);
+  box-shadow:var(--lift);
+}
+.dayScript { background:linear-gradient(154deg,white 45%,var(--wash) 135%) }
+.dayRail i { border-radius:8px; box-shadow:var(--recessed) }
+.dayChat p, .dayChat small {
+  box-shadow:inset 0 1px 0 #fff6, 0 6px 24px #10182025;
+  -webkit-backdrop-filter:blur(15px);
+  backdrop-filter:blur(15px);
+}
+.dayChat p:not(.reply) { background:#fffffff0 }
+.dayChat .reply, .dayChat small { background:color-mix(in srgb,var(--accent) 92%,transparent) }
+.dayChat small { border-radius:99px }
+#studio .workspaceBar, .calc-paper { background:linear-gradient(136deg,var(--accent),#10161c) }
+#studio .workspaceBar small { color:white }
+#studio .switchView { background:linear-gradient(125deg,var(--wash),#fafaf7) }
+#studio :is(.active,.primary), .dayMode [aria-pressed=true], .dayControls button:first-child {
+  box-shadow:var(--raised);
+}
+#studio .activity { border-radius:0 12px 12px 0 }
+#calculator :is(input,select), #setup input, .trial select, #studio select {
+  border-radius:10px;
+  box-shadow:var(--recessed);
+}
+#calculator input[aria-invalid] { border-color:#a12c1a; background:#fff4ef }
+#calculator .calc-error { color:#992d1d }
+.calc-modes, .calc-cases { background:var(--wash); border-radius:17px; box-shadow:var(--recessed) }
+.calc-modes button, .calc-cases button { border-radius:13px }
+#calculator button[aria-pressed=true] { background:var(--accent); box-shadow:var(--raised) }
+.calc-paper { box-shadow:inset 0 1px 1px #ffffff5c,var(--lift) }
+.calc-paper td i { border-radius:4px }
+.calc-value { font-family:var(--sans); letter-spacing:-.05em; font-variant-numeric:tabular-nums }
+.trialSteps>div { background:var(--wash); padding:clamp(18px,2vw,34px); border-radius:var(--panel) }
+.trialSteps>div h3 { margin-top:0; color:var(--accent) }
+
+@media(max-width:740px) {
+  .sectorHead img { aspect-ratio:2.1 }
+  .sectorHead h1 { font-size:clamp(42px,11.4vw,62px) }
+  .product .wrap:is(.simulation,.productTitle) { width:92% }
+  .productTitle { row-gap:0 }
+  .dayChat small { font-size:12px }
+  .trialSteps>div+div { margin-top:14px }
+}
+@media(prefers-reduced-motion:no-preference) {
+  body:not(.p1) main :is(button,.btn,.row,.serviceLink,.plate,.markets img) {
+    transition:transform .24s cubic-bezier(.2,.75,.3,1), box-shadow .24s, background-color .2s;
+  }
+  body:not(.p1) main :is(button,.btn):not(:disabled):active { transform:scale(.98) }
+  @media(hover:hover) {
+    body:not(.p1) main :is(.btn,.dayControls button,.dayMode button,#studio .primary):not(:disabled):hover {
+      transform:translateY(-2px);
+      box-shadow:var(--raised),0 7px 14px -5px #12263338;
+    }
+    body:not(.p1) main :is(.digest a,.industryLink):hover img { transform:translateY(-4px) }
+  }
+}
+@media(forced-colors:active) {
+  #quiz label:has(:checked), #calculator [aria-pressed=true], .dayMode [aria-pressed=true], #studio .active { outline:2px solid Highlight }
+}

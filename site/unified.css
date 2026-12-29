@@ -1,0 +1,75 @@
+/* Campaign photography, workflow previews and editorial rhythm. */
+:root{--paper:#f8f9fb;--ink:#10131c;--muted:#515b70;--brand:#304cbb;--mist:#eaf0ff;--section-gap:clamp(44px,4vw,60px)}
+body main .sectorCard .scene{padding:clamp(16px,1.65vw,28px);align-items:flex-end}
+body main .sectorCard .scene:after{background:linear-gradient(180deg,#1020400a 22%,#0912272b 42%,#091227d9 100%)}
+body main .sectorCard .scene small{display:block;line-height:1.35;margin-top:5px;text-wrap:pretty}
+body main .sectorCard .scene .tryScene{position:absolute;top:15px;right:15px;width:auto;height:auto;border-radius:30px;padding:8px 12px;background:#f9fbfff0;color:#162545;font:500 13px/1.1 var(--sans);transition:transform .25s}
+body main .sectorCard .scene:hover .tryScene{transform:translateY(2px)}
+body main .sectorCard .scene img{object-position:50% 37%}
+body main .sectorCard .scene h3{font-size:clamp(23px,2.1vw,34px);line-height:1.12}
+body main :is(.pathCard,.rvSheet,.reviewCompare,.flowSketch){border-radius:var(--card)}
+body main :is(.pathCard,.offerGrid>div):nth-child(2){--tint:#d3e8ed;--tone:#185a67}
+body main :is(.pathCard,.offerGrid>div):nth-child(3){--tint:#e2e2fa;--tone:#574797}
+.pathArt img,.offerTop img{filter:saturate(.79)}
+.serviceTrail{display:flex;align-items:center;gap:7px;padding:14px 0;margin:auto 0 10px;border-block:var(--edge);color:var(--tone);font:500 clamp(12px,1vw,15px) var(--sans)}
+.serviceTrail b{display:flex;align-items:center;gap:7px;font-weight:500}
+.serviceTrail b:not(:last-child){flex:1}
+.serviceTrail b:not(:last-child):after{content:"";height:2px;min-width:6px;flex:1;background:currentColor;opacity:.32}
+.pathCopy .serviceTrail+span{margin-top:0}
+.reviewOutline{border-block:var(--edge);padding:0;margin:16px 0}
+.reviewOutline summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;min-height:52px;font:500 16px var(--sans);list-style:none}
+.reviewOutline summary:after{content:"+";color:var(--brand);font-size:23px}
+.reviewOutline[open] summary:after{content:"−"}
+.reviewOutline dl{margin:0 0 20px}
+.reviewOutline dt{margin:12px 0 3px;font:500 15px var(--sans);color:var(--brand)}
+.reviewOutline dd{margin:0;color:var(--muted);font:400 16px/1.45 var(--sans)}
+body main .articleTop .readTime{display:inline-block;margin:12px 0 0;color:var(--muted);font:13px var(--mono)}
+body main :is(.articleTop,.digest,.founders) .plate{border-radius:var(--card);filter:saturate(.8)}
+body main .reviewCompare{padding:clamp(24px,4vw,56px);background:var(--glass);border:var(--edge);margin-block:var(--section-gap)}
+body main .reviewCompare p{max-width:62ch;line-height:1.55}
+body footer.siteEnd{background:linear-gradient(#fff,#f0f4fc);padding-bottom:env(safe-area-inset-bottom)}
+body footer.siteEnd .footSignature{padding-top:clamp(25px,3.7vw,65px)}
+@media(min-width:761px){
+ body.p1 main :is(.suite,.process,.rvFeature,.engagement,.people){padding-block:var(--section-gap)}
+ body.p1 main .suite>h2{margin-bottom:clamp(24px,2.3vw,40px)}
+ body.p1 main .sectorGrid{gap:clamp(16px,1.6vw,26px)}
+ body main #environment[data-room] > img{object-position:50% 32%}
+}
+@media(max-width:760px){
+ body.p1 main :is(.rvFeature,.pilotFeature,.engagement,.people,.sectors,.process,.suite){padding-block:34px}
+ body main .sectorCard .scene .tryScene{top:12px;right:12px;font-size:12px}
+ body main .sectorCard .scene small{font-size:14px}
+ body main .reviewOutline summary{font-size:15px}
+ body main .serviceTrail{font-size:13px}
+ body main .actions :is(button,a),body .siteEnd .footGrid a:not(.logo){min-height:44px}
+ body .reviewDock{bottom:calc(14px + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:no-preference){
+ .pathCard:is(:hover,:focus-visible) .serviceTrail b{animation:stepIn .4s ease-out backwards}
+ .serviceTrail b:nth-child(2){animation-delay:.11s!important}
+ .serviceTrail b:nth-child(3){animation-delay:.22s!important}
+ .reviewOutline[open] dl{animation:stepIn .28s ease-out}
+ @keyframes stepIn{from{opacity:.4;transform:translateY(5px)}}
+ @supports(animation-timeline:view()){
+  .siteEnd .footSignature{animation:signatureIn linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
+  @keyframes signatureIn{from{opacity:.12;transform:translateY(12px)}to{opacity:1;transform:none}}
+ }
+}
+#planner .planGrid{align-items:start}
+#planner h2{margin-bottom:clamp(20px,2vw,32px)}
+/* Keep both faces visible above the interactive handover on narrow screens. */
+@media(max-width:760px){
+ body main .sectorHead #environment[data-room]{background:#e7edf5}
+ body main .sectorHead #environment[data-room]:not(:has(.floorPlan [aria-pressed=true]))>img{
+   width:100%;height:auto;aspect-ratio:760/504;object-position:center top;
+   mask-image:linear-gradient(black 75%,transparent)
+ }
+ body main .sectorHead #environment[data-room]:not(:has(.floorPlan [aria-pressed=true])):before{background:none}
+ body main .sectorHead #environment[data-room] .askScene{top:10px;right:10px;min-height:44px;font-size:13px}
+ body main .sectorHead #environment[data-room]{padding-top:clamp(175px,52vw,295px)}
+}
+body.p1 main .mobileTools{scroll-margin-top:16px;margin-block:12px 0}
+body.p1 main .mobileTools~:is(#impact,#planner,#connections){padding-top:clamp(28px,3vw,48px);border-top:none}
+#consult #receiptNext{font-size:16px;line-height:1.5;color:#253754}
+#consult .receiptContact{display:inline-flex;min-height:44px;align-items:center;color:var(--brand);margin-right:16px}
+body #nav #offersMenu{background:#fafbfe}

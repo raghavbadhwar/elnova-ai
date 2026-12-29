@@ -1,0 +1,47 @@
+.visualBoard .boardDetail {
+  display:grid;
+  gap:10px;
+  margin-top:12px;
+  padding:clamp(14px,1.4vw,20px);
+  border:1px solid #364d941a;
+  border-radius:16px;
+  background:linear-gradient(115deg,#fff,var(--mist));
+}
+.visualBoard .boardDetail small {
+  margin:0;
+  color:var(--brand);
+  text-transform:uppercase;
+  font:500 11px/1.4 var(--mono);
+  letter-spacing:.08em;
+}
+.visualBoard .boardDetail [hidden] {display:none}
+.visitSlots:not([hidden]) {display:flex;flex-wrap:wrap;gap:6px}
+.visitSlots button {flex:1 1 75px}
+.visitSlots button[aria-pressed=true] {border-color:var(--brand);color:var(--brand)}
+@media(prefers-reduced-motion:no-preference){
+  .boardDetail .boardButtons button {animation:boardStep .25s ease-out}
+  @keyframes boardStep {from{opacity:0;transform:translateY(4px)}}
+}
+
+/* Supplementary records sit below the example, out of the main decision path. */
+main .scenarioReport:has(.handoverRecap){padding-block:16px 24px}
+.handoverRecap summary{cursor:pointer;font-weight:500;padding-block:12px}
+.handoverRecap[open] summary{margin-bottom:16px}
+.handoverRecap ~ .scenarioActions{margin-top:4px}
+.handoverRecap ~ .scenarioActions a{display:inline-flex;align-items:center;min-height:44px}
+.otherHomes:not(:empty){display:grid;gap:6px;margin-top:12px}
+.otherHomes button{text-align:left}
+.deskViews{display:flex;gap:4px;margin-bottom:10px;background:var(--mist);border-radius:14px;padding:4px}
+.visualBoard .deskViews button{flex:1;min-height:44px;padding:4px 2px;border:0;font-size:14px;background:transparent}
+.visualBoard .deskViews button[aria-pressed=true]{background:#fff;color:var(--brand);box-shadow:0 2px 6px #16243113}
+.visualBoard .shiftReport ul{padding:0;list-style:none}
+.shiftReport li{padding-block:12px;font-size:15px;line-height:1.4;border-top:var(--edge)}
+.shiftReport li strong{display:block;margin-bottom:5px}
+.visualBoard .shiftReport a:not([hidden]){display:inline-flex;min-height:44px;align-items:center}
+.visualBoard .guestDraft [hidden],.visualBoard .shiftReport a[hidden]{display:none}
+@media(max-width:760px){
+  .visualBoard .diary{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .visualBoard .diary :is(b,button:not(.daySlot)){display:none}
+  .visualBoard .diary button.daySlot{font-size:14px}
+}
+main:has(.fold > #demo) .continueBoard{display:none}

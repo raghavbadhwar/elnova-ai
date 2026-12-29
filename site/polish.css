@@ -1,0 +1,199 @@
+:root{--blue:#405ce8;--ink:#101114;--muted:#454851;--lift:0 3px 6px #141d3710,0 18px 48px #141d3710;--frost:linear-gradient(120deg,#ffffffef,#f5f7fbe8)}
+header{background:linear-gradient(144deg,#ffffffcf,#ffffff99);box-shadow:0 0 0 1px #101d4510,0 5px 22px #141d3709,inset 0 -2px 4px #526ab009}
+#nav{font-size:clamp(13px,1.12vw,16px);gap:clamp(13px,1.6vw,28px)}
+#nav>a[aria-current],#nav button[aria-expanded=true]{color:#2946b9;text-decoration:none}
+.fly{display:flex;align-items:center;gap:9px;min-height:44px}
+.fly::after{content:'';width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+.fly[aria-expanded=true]:after{transform:translateY(2px) rotate(225deg)}
+.flyout,#catalog{position:absolute;inset:calc(100% + 8px) 0 auto;max-height:calc(100dvh - 110px);overflow:auto;background:#fbfcfffa;border:1px solid white;box-shadow:var(--lift);border-radius:26px;padding:30px 4%;font-size:16px}
+.offerGrid,.termGrid,.capGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.offerGrid>div,.termGrid article{display:flex;flex-direction:column;align-items:start}
+.offerTop{display:grid;gap:9px}
+.offerTop img{width:90px;height:56px;object-fit:contain;object-position:left}
+.offerTop strong{font-size:22px;letter-spacing:-.035em;font-weight:500}
+.offerTop span{color:var(--muted);max-width:32ch}
+.exampleLink{margin-top:auto;padding-top:16px;color:#253da2}
+.flyFoot{display:flex;gap:24px;justify-content:space-between;border-top:1px solid var(--rule);padding-top:18px;margin-top:24px}
+#libraryMenu{display:grid;grid-template-columns:1fr 1fr;left:auto;width:min(100%,600px);padding:20px}
+#libraryMenu a{padding:12px;border-radius:12px}
+#libraryMenu a:hover{background:#e9eeff}
+#catalog{padding:0}
+#catalog .wrap{width:92%}
+.pitch .label,.offerStory .label,.engagement .label{font-size:clamp(11px,.9vw,14px);color:#2c4295;letter-spacing:.085em}
+.pitch p{max-width:min(38vw,565px);color:#383e4a}
+.pitch .btn,.bar .btn{background:linear-gradient(165deg,#262931,#0e1015 80%);box-shadow:0 3px 5px #141d371c,0 9px 22px #141d3712,inset 0 1px 2px #fff6}
+.p1 main{background:radial-gradient(ellipse 36vw 22vw at 72% 22vw,#cbd8ff4d,transparent)}
+.mast .choices{flex-wrap:wrap}
+.sectorCard .scene small{color:#fff;margin-top:7px;font-size:clamp(13px,1vw,16px);line-height:1.35}
+.sectorCard .scene:after{background:linear-gradient(transparent 15%,#090c1433 40%,#090c14dc 99%)}
+.sectorCard .scene{align-items:end;gap:6px;box-shadow:0 6px 14px #141d3709}
+.sectorCard .scene span{background:linear-gradient(135deg,#fff5,#fff1);box-shadow:inset 0 0 5px #fff3}
+.offerStory,.engagement{padding-block:var(--space);border-top:1px solid var(--rule)}
+.offerStory{display:grid;grid-template-columns:31fr 61fr;align-items:center;gap:6%}
+.offerStory p{margin-block:20px}
+.capGrid{gap:10px}
+.capGrid>div,.termGrid article{background:var(--frost);box-shadow:0 5px 18px #14234907,inset 0 1px 2px white;border:1px solid #15255a11;padding:clamp(16px,2vw,32px);border-radius:20px}
+.capGrid>div:nth-child(1),.capGrid>div:nth-child(6){background:linear-gradient(125deg,#f8faff,#e4ebff)}
+.capGrid svg{width:30px;fill:none;stroke:#3951c7;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round;margin-bottom:19px}
+.capGrid h3{font-size:clamp(20px,1.55vw,26px)}
+.capGrid p{margin:9px 0 0;font-size:clamp(15px,1.1vw,18px);line-height:1.4}
+.termGrid{margin:38px 0 28px;gap:14px}
+.termGrid h3{font-size:clamp(27px,2.4vw,40px);margin-top:32px}
+.termGrid p{font-size:17px;margin:16px 0 28px}
+.termGrid a{margin-top:auto;font-size:16px;font-weight:500}
+.termGrid article:first-child{background:linear-gradient(145deg,#eef4ff,#dce5ff)}
+.termGrid small,.pilotIntro strong,#clockFace{font:13px var(--mono);color:#304193}
+.engagement summary{padding:18px 0;cursor:pointer;font-weight:500}
+.engagement details{border-bottom:1px solid var(--rule)}
+.engagement details p{max-width:72ch;padding-bottom:24px}
+.engagement>.go{margin-top:26px}
+#clockFace{float:right}
+.pilotIntro,.practiceDemo{display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap;font-size:15px;padding-block:15px}
+.pilotIntro strong{color:var(--accent);font-size:14px}
+.pilotIntro a,.practiceDemo button{text-decoration:underline;text-underline-offset:4px}
+.practiceDemo{margin-bottom:40px}
+#voice .callCard{backdrop-filter:blur(20px);border-color:#b6caff44}
+#voice li[aria-current]{background:linear-gradient(90deg,#737fff1f,transparent)}
+.ticket,.dayChat .reply{backdrop-filter:blur(18px)}
+body .plate{border-radius:17px;filter:saturate(.42)}
+.p7 .digest article:first-child{grid-column:span 2}
+.p7 .digest article:first-child img{aspect-ratio:2.5}
+.detailTitle{position:relative}
+.detailTitle h1{max-width:18ch}
+
+@media(min-width:1001px){
+ #nav>a{position:relative;white-space:nowrap}
+ #nav>a::after{content:'';position:absolute;inset:auto 0 -6px;height:1px;background:currentColor;scale:0 1;transform-origin:left}
+ #nav>a:hover,#nav>a[aria-current]{text-decoration:none}
+ #nav>a:hover:after,#nav>a[aria-current]:after{scale:1}
+ .detailTitle{padding-right:25%}
+ .detailTitle::after{content:'';position:absolute;right:0;top:17%;width:26%;height:70%;background:var(--line-art) center/contain no-repeat;opacity:.86;pointer-events:none}
+}
+@media(min-width:761px) and (max-width:1100px){
+ .pitch p{max-width:44vw}
+ .mast .choices a{padding:0 14px;font-size:14px;height:48px}
+ .sectorCard .scene small{display:none}
+ .sectorCard .scene{padding:15px}
+ .sectorCard h3{font-size:21px}
+ .sectorCard span{width:32px;height:32px}
+ .offerStory{display:block}
+ .capGrid{margin-top:25px}
+ .termGrid .btn{padding-inline:13px}
+}
+@media(max-width:1000px){
+ #nav .fly{width:100%;justify-content:space-between;min-height:57px;font-size:22px;border-top:1px solid var(--rule);padding-right:6px}
+ #nav .flyout,#nav #catalog{position:static;max-height:none;padding:14px;box-shadow:none;width:100%;background:#edf0f7;border-radius:15px}
+ .offerGrid,#libraryMenu{grid-template-columns:1fr}
+ .offerGrid{gap:16px}
+ .offerTop img,.offerTop span{display:none}
+ .offerTop strong{font-size:18px}
+ .exampleLink{padding-top:5px;display:block}
+ .flyFoot{display:grid;gap:14px}
+ #catalog .wrap{width:100%}
+ #nav .finder{font-size:15px;min-height:44px}
+}
+@media(max-width:760px){
+ .p1 main{background:none}
+ .p1 .mast{padding-block:36px 8px}
+ .pitch .label{font-size:10px;margin-bottom:17px}
+ .pitch p{max-width:42ch;margin:18px 0 20px;font-size:16px}
+ .mast .choices{gap:8px}
+ .mast .choices a{padding:0 13px;min-height:46px;height:auto;gap:5px;font-size:14px}
+ .mast .choices .watch{background:none;box-shadow:none;border:none;padding-inline:4px}
+ .object{width:min(70%,280px);margin-top:8px}
+ .sectorCard .scene{aspect-ratio:1.95}
+ .sectorCard .scene small{margin-top:4px}
+ .sectorCard .scene h3{font-size:26px}
+ .offerStory{display:block}
+ .capGrid{grid-template-columns:1fr 1fr;gap:8px;margin-top:24px}
+ .capGrid svg{margin-bottom:9px;width:24px}
+ .termGrid{grid-template-columns:1fr;margin-top:22px}
+ .termGrid h3{margin-top:16px}
+ .termGrid p{margin:10px 0 17px;font-size:16px}
+ .p1 .process{margin-top:28px;padding-block:36px}
+ .p7 .digest article:first-child{grid-column:auto}
+ .p7 .digest article:first-child img{aspect-ratio:1.6}
+ .pilotIntro{display:grid;gap:5px}
+}
+#delivery.engagement{display:block;background:linear-gradient(#f0f3fa,#f7f8fb);color:var(--ink)}
+#delivery .termGrid{display:grid;position:static;align-items:stretch}
+.pitch .btn :is(strong,b){font-weight:500}
+.shortcuts,.perspectives{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:15px}
+.shortcuts{margin-top:22px}
+.shortcuts a,.perspectives button{padding:10px 15px;border-radius:80px;background:#ecedf2;min-height:44px;display:flex;align-items:center}
+.perspectives{margin:0 0 15px}
+.perspectives button{background:transparent;font-size:14px;padding:8px 12px}
+.perspectives button[aria-pressed=true]{background:var(--wash);box-shadow:var(--inset);color:var(--accent)}
+.day[data-lens=team]{grid-template-columns:1fr}
+.day[data-lens=team] .dayPhoto{display:none}
+.day[data-lens=team] .dayScript{min-height:360px;background:linear-gradient(125deg,#fff,var(--wash))}
+.day[data-lens=customer] .dayPhoto{min-height:300px}
+.day[data-lens=customer] .dayNews>p:not(.decisionText){display:none}
+.day[data-lens=customer]:has([data-day=approve]) .dayNews>p,.day[data-lens=customer]:has([data-day=decline]) .dayNews>p{display:block}
+.callStep{display:grid;gap:7px;margin-top:24px;padding-top:20px;border-top:1px solid var(--rule);color:var(--ink);font-size:17px;max-width:34ch}
+#voice{background:radial-gradient(ellipse at 80% 10%,#303a65,transparent 62%),linear-gradient(140deg,#111728,#0e1221)}
+#voice .callStep small{font:12px var(--mono);color:#bfcfff;text-transform:uppercase;letter-spacing:.08em}
+@media(min-width:900px){.day[data-lens=customer]{grid-template-columns:1.45fr 1fr}}
+@media(max-width:760px){
+ .pitch .btn b{display:none}
+ .mast .choices{gap:12px}
+ .pitch .choices .btn{padding:0 16px}
+ .perspectives{gap:2px}
+ .perspectives button{padding-inline:8px;font-size:13px}
+ .termGrid article{min-width:0}
+ #delivery.engagement{padding-block:42px}
+}
+@media(max-width:365px){
+ .pitch .choices .btn{padding-inline:10px}
+ .mast .choices a{font-size:13px}
+ .mast .choices{gap:5px}
+}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.p1) main>section:first-child h1, .productTitle h1{animation:pageSlide .32s cubic-bezier(.22,.75,.18,1)}
+ @keyframes pageSlide{from{translate:0 6px;opacity:.75}}
+ .flyout:not([hidden]),.p1 dialog[open]{animation:panelEnter .28s cubic-bezier(.2,.75,.23,1)}
+ @keyframes panelEnter{from{opacity:0;translate:0 -6px;scale:.99}}
+ #nav>a:after,.fly:after,.switch button,.bars i,.capGrid>div,.sectorCard .scene,.plate,.btn,.logo img{transition:transform .28s ease,scale .22s,box-shadow .24s,background .24s,filter .34s}
+ .sectorCard .scene{transform:perspective(900px) rotateX(var(--tiltY,0deg)) rotateY(var(--tiltX,0deg))}
+ .scene[data-industry]::before,.btn::before{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 34%,#fff2 48%,transparent 62%);transform:translateX(-100%);transition:transform .7s}
+ .btn{position:relative;overflow:hidden}
+ .btn:hover:before,.scene[data-industry]:hover:before{transform:translateX(100%)}
+ .capGrid>div:hover{transform:translateY(-3px);box-shadow:var(--lift)}
+ .digest a:hover img{filter:saturate(.95)}
+ .logo:hover img{transform:translateY(-2px) rotate(-5deg)}
+ .detailTitle:after{animation:artReveal .75s cubic-bezier(.18,.64,.2,1)}
+ @keyframes artReveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+ @keyframes enterContent{from{translate:0 10px}}
+ #parallel>div,.engagement details[open] p,.day[data-lens] .dayScript{animation:enterContent .3s ease-out}
+ .callCard:has(audio:playing) button{animation:softPulse 1.6s ease-in-out infinite}
+ @keyframes softPulse{50%{box-shadow:0 0 0 9px #ccdfff19,0 0 30px #758dff85}}
+ @supports(animation-timeline:view()){
+  .termGrid article,.capGrid>div,.offerStory>div:first-child,.people>div,.planSheet,.serviceLink,.digest article{animation:enterContent linear both;animation-timeline:view();animation-range:entry 0% entry 50%}
+ }
+}
+.decisionTable{margin-block:54px}
+.decisionTable table{width:100%;border-collapse:collapse;margin-top:26px;text-align:left;table-layout:fixed;font-size:17px}
+.decisionTable th,.decisionTable td{vertical-align:top;padding:20px 2%;border-bottom:1px solid var(--rule)}
+.decisionTable th{font-weight:500}
+.decisionTable tr>th:first-child{width:24%}
+.decisionTable thead{background:#e8edf9}
+.decisionTable [data-priority]{background:#dce9ff}
+.decisionTable tbody tr:hover{box-shadow:inset 3px 0 #3951c7}
+.dataMap{display:grid;grid-template-columns:repeat(3,1fr);margin-block:30px 60px;gap:14px}
+.dataMap div{border:1px solid #17234414;padding:26px;background:var(--frost);border-radius:22px}
+.dataMap small{font:13px var(--mono);color:#293d8b}
+.dataMap h2{font-size:26px;margin-block:28px 12px}
+.dataMap p{font-size:16px}
+@media(max-width:760px){
+ .dataMap{grid-template-columns:1fr}
+ .dataMap h2{margin-top:12px}
+ .decisionTable table{font-size:14px}
+ .decisionTable th,.decisionTable td{padding:14px 5px;overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:no-preference) and (pointer:fine){
+ .choices .btn{transition:translate .18s ease-out,transform .2s,box-shadow .2s}
+ .logo img{animation:assemble .6s ease-out}
+ @keyframes assemble{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+}
+body:has(.flyout:not([hidden])) #talk{visibility:hidden}
+@media(min-width:1001px){.product .dayFoot{padding-right:40px}}

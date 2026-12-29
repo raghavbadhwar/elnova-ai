@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Mobile preview · Elnova AI</title>
+<link rel="icon" href="/signal.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#fff,#e7ebf6);color:#111729;font:15px system-ui;min-height:100dvh}
+header,nav,a{display:flex;align-items:center;gap:10px}header{flex-wrap:wrap;justify-content:space-between;padding:14px 4vw;background:#ffffffcf;border-bottom:1px solid #dae0ee}
+a{font-weight:650;text-decoration:none;color:inherit;letter-spacing:-.04em;font-size:20px}
+select{border:1px solid #d7deeb;border-radius:22px;background:white;min-height:44px;padding:0 13px;font:inherit;color:inherit}
+main{display:grid;justify-items:center;padding:18px 0}
+iframe{width:min(var(--width,390px),100vw - 28px);height:min(844px,100dvh - 132px);min-height:460px;box-sizing:content-box;background:white;border:7px solid #151922;border-radius:36px;box-shadow:0 22px 60px #22376726}
+@media(max-width:650px){header{justify-content:center;padding:6px}header a{display:none}nav{gap:4px}select{font-size:16px;padding:0 6px;max-width:52vw}main{padding:0}iframe{border:0;border-radius:0;width:min(var(--width,100vw),100vw);height:calc(100dvh - 57px)}}
+</style></head><body>
+<header><a href="/"><img width="32" src="/signal.svg" alt="">Elnova AI</a>
+<nav aria-label="Preview controls">
+<select aria-label="Page" id="page"><option value="/">Home</option><option value="/services/">Solutions</option><option value="/industries/real-estate/">Real estate</option><option value="/industries/hospitality/">Hospitality</option><option value="/industries/medical/">Medical practices</option><option value="/#free-review">Free review</option><option value="/about/#careers">Careers</option></select>
+<select aria-label="Screen width" id="size"><option>320</option><option>360</option><option selected>390</option><option>430</option></select>
+</nav></header>
+<main><iframe title="Elnova AI mobile site" src="/"></iframe></main>
+<script>
+const phone=document.querySelector('iframe'),width=document.querySelector('#size'),page=document.querySelector('#page')
+for(const option of width.options){option.value=option.text;option.text+=' px'}
+width.onchange=()=>phone.style.setProperty('--width',width.value+'px')
+page.onchange=()=>phone.src=page.value
+phone.addEventListener('load',()=>{
+ const {pathname,hash}=phone.contentWindow.location
+ const match=[...page.options].find(o=>o.value===pathname+hash)
+ page.value=match?.value||pathname
+})
+</script></body></html>

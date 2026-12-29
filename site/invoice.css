@@ -1,0 +1,81 @@
+/* The original is paper. The record stays in the surrounding interface. */
+.invoiceLab{padding-block:14px var(--space)}
+.invHeading,.invTop,.invFoot,.invPage dl>div,.invGoods,.invCheck button,.invResolve{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.invHeading{align-items:baseline;flex-wrap:wrap;margin-bottom:24px}
+.invHeading h2{font-size:clamp(29px,2.7vw,44px)}
+.invStage{display:grid;grid-template-columns:51% 1fr;align-items:center;position:relative;isolation:isolate;border-radius:20px;background:var(--soft);overflow:hidden}
+.invDesk{display:grid;place-items:center;padding:42px 8%;align-self:stretch;background:linear-gradient(90deg,transparent 65%,var(--soft)),radial-gradient(#17181628 .8px,transparent .9px) 50%/14px 14px}
+.invPage{position:relative;width:100%;max-width:470px;padding:clamp(20px,2.7vw,42px);color:var(--ink);background:white;border:1px solid #deded9;box-shadow:0 7px 0 -3px #fbfbfa,0 8px 0 -3px #ccc,0 14px 0 -6px #fff,0 18px 34px #20211d1a;font-size:15px;line-height:1.35;font-variant-numeric:tabular-nums}
+.invTop{border-bottom:2px solid;padding-bottom:17px}
+.invTop h3{font-size:clamp(27px,2.4vw,38px);font-weight:500}
+.invTop span,.invFoot{font:13px var(--mono)}
+.invPage dl{padding:14px 0 20px}
+.invPage dl>div{min-height:39px}
+.invPage dt,.invFoot,.invTop span{color:var(--muted)}
+.invPage dd{font-weight:500;padding:4px 6px;margin-right:-6px;text-align:right}
+.invPage dd.traced{outline:1px solid;outline-offset:1px;background:var(--soft)}
+.invStage:not([data-state="0"]) [data-origin=order]{outline:1px dashed;outline-offset:1px}
+.invGoods{border-top:1px solid var(--rule);padding:9px 0}
+.invPage dl+.invGoods{border-color:var(--ink);font-weight:500}
+.invFoot{padding-top:26px}
+.invFoot span{width:74px;height:24px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 7px,var(--ink) 7px 11px,transparent 11px 13px)}
+.invCheck{padding:34px 10% 34px 7%}
+.invCheck h3{font-size:clamp(26px,2.1vw,34px)}
+.invCheck p{font-size:16px;margin:8px 0 19px}
+.invCheck button{width:100%;min-height:50px;padding:9px 12px;position:relative;text-align:left;font-size:clamp(16px,1.25vw,19px);border-top:1px solid #bcbdb6}
+.invCheck button strong{text-align:right;font-weight:500}
+.invCheck button[aria-pressed=true]{background:var(--ink);color:white;border-radius:5px;border-color:transparent}
+.invCheck button:hover{ text-decoration:underline;text-underline-offset:4px }
+.invCheck button:focus-visible{outline-offset:1px;outline-color:var(--ink);z-index:1}
+.invRoute{margin-top:22px;padding-left:16px;border-left:2px solid}
+.invRoute strong{display:block;font-size:20px;font-weight:500;letter-spacing:-.02em}
+.invRoute span,.invResolve span{display:block;font-size:16px;color:var(--muted)}
+.invTrace{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.invTrace path{fill:none;stroke:currentColor;stroke-width:1.3}
+.invStage[data-state="1"] path,.invStage[data-state="2"] path{stroke-dasharray:4 4}
+.invStage[data-state="3"] path{stroke-dasharray:2 3}
+.invResolve{padding:18px 0;border-top:1px solid var(--rule)}
+.invResolve .btn{flex:none}
+.invoiceLab details{margin-top:24px}
+.invoiceLab details p{max-width:67ch}
+@media(prefers-reduced-motion:no-preference){
+ .invStage:not([data-state="0"]) .invRoute{animation:in .2s ease-out}
+ .invPage dd.traced{animation:in .18s ease-out}
+}
+@media(max-width:900px){
+ .invDesk{padding-inline:6%}
+ .invCheck{padding-right:6%}
+ .invPage{padding-inline:18px}
+ .invCheck button{padding-inline:7px;gap:7px}
+}
+@media(max-width:740px){
+ .invStage{display:block;border-radius:14px}
+ .invDesk{padding:20px 5% 30px;background:linear-gradient(transparent 75%,var(--soft)),radial-gradient(#17181628 .8px,transparent .9px) 50%/12px 12px}
+ .invPage{font-size:14px;padding:14px 16px}
+ .invPage dl{padding:7px 0 10px}
+ .invPage dl>div{min-height:30px;gap:6px}
+ .invTop{padding-bottom:9px}
+ .invTop span{font-size:12px}
+ .invGoods{padding:5px 0}
+ .invFoot{padding-top:10px}
+ .invFoot span{height:15px}
+ .invTrace{display:none}
+ .invCheck{padding:4px 5% 22px}
+ .invCheck p{margin:5px 0 10px}
+ .invCheck button{min-height:44px}
+ .invRoute{margin-top:16px}
+ .invResolve{flex-direction:column;align-items:start}
+ .invResolve .btn{padding:10px 15px;max-width:100%}
+}
+@media(forced-colors:active){.invCheck button[aria-pressed=true]{border:2px solid Highlight}}
+.invDesk{align-content:center;gap:28px}
+.buyerSlip{width:100%;max-width:470px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:white;padding:16px 8%;font-size:16px;border-left:3px solid var(--ink)}
+.buyerSlip strong{font-weight:500}
+.buyerSlip .traced{outline:1px solid;outline-offset:4px}
+.invExcerpt{display:none}
+@media(max-width:740px){
+ .invExcerpt{display:block;background:white;padding:12px 10px;border-left:3px solid var(--ink);font:14px/1.55 var(--mono);margin-top:10px}
+ .invCheck{padding-bottom:14px}
+ .invRoute{margin-top:10px}
+ .invResolve{gap:12px}
+}

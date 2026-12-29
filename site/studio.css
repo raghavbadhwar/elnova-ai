@@ -1,0 +1,105 @@
+.pilotFeature{border-top:1px solid var(--rule);padding-block:clamp(40px,5vw,78px);display:grid;grid-template-columns: .95fr 1fr;align-items:center;gap:7%}
+.pilotFeature h2{margin:17px 0}
+.pilotFeature p{margin:0 0 24px;max-width:42ch}
+.specimen{padding:clamp(23px,3vw,52px);border-radius:26px;background:linear-gradient(140deg,#fff 20%,var(--wash));border:1px solid #17234f14;box-shadow:0 14px 45px #1928380a,inset 0 1px 2px white}
+.specimen h3{font:italic clamp(31px,3.2vw,54px)/1.05 var(--display);margin-top:20px;color:var(--hue)}
+.specimen dl{display:grid;grid-template-columns:36% 64%;font-size:16px;margin-block:22px}
+.specimen :is(dt,dd){margin:0;padding-block:12px;border-top:1px solid #1f26351f}
+.specimen dt{color:#494e57;padding-right:10px}
+.specimen dd{font-weight:500}
+#story>*{animation:none}
+#handoff{border-top:1px solid #1112;padding:13px 0 20px;color:#202631;font-size:16px;line-height:1.4}
+#handoff:before{content:'Team record';display:block;font:12px var(--mono);color:var(--hue);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.p1 .ticket{background:linear-gradient(120deg,#fffffff5,#f7f8fcdf)}
+.p1 .engagement{padding-block:clamp(38px,4vw,72px)}
+.p1 .termGrid article:last-child{background:linear-gradient(140deg,white,var(--wash))}
+.p1 .mobileTools{display:flex;width:min(92%,580px);gap:3px;margin:20px auto 0;padding:5px;background:#e8e9ee;border-radius:30px;box-shadow:var(--inset);scroll-margin-top:6px}
+.p1 .mobileTools a{display:grid;place-items:center;flex:1;min-height:45px;font-size:clamp(13px,1.2vw,16px);border-radius:26px;text-align:center}
+.p1 .mobileTools a[aria-current=true]{background:white;box-shadow:0 2px 7px #15203320;color:var(--hue);font-weight:600}
+.p1 :is(#voice,#impact,#connections,#planner)[hidden]{display:none!important}
+/* The document already reserves the fixed header. Keep the 55px switcher visible on direct links. */
+.p1 main :is(#voice,#impact,#connections,#planner){scroll-margin-top:61px;padding-top:clamp(24px,2.8vw,40px);border-top:0}
+.p1 main #impact .tiles{margin-top:clamp(18px,2vw,28px)}
+.p1 main #planner h2{margin-bottom:clamp(18px,2vw,28px)}
+.p1 main #planner .planGrid{align-items:start}
+.mapInput{display:flex;justify-content:space-evenly;font-size:14px;gap:5px}
+.mapCore{margin:18px auto;width:max-content;border-radius:22px;border:1px solid #b6caff70;padding:8px 21px;color:white;background:#303c62;position:relative}
+.mapCore:before,.mapCore:after{content:'';position:absolute;left:50%;height:18px;top:100%;border-left:1px solid #b6caff94}
+.mapCore:before{top:auto;bottom:100%}
+.diagram .nodes{margin-top:18px}
+#talk.clearTarget{visibility:hidden}
+.finderGuide{padding:16px 22px;background:linear-gradient(115deg,#edf1fb,#f6f4fa);border-radius:19px;margin-block:24px 10px}
+.finderGuide summary{cursor:pointer;font-weight:500;line-height:1.55}
+.finderGuide summary span{color:#2c4295;margin-left:10px}
+.finderGuide>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0}
+.finderGuide label{font-size:15px}
+.finderGuide select{display:block;color:inherit;background:white;border:1px solid #12183330;border-radius:12px;padding:10px;width:100%;font:16px var(--sans);min-height:44px;margin-top:6px}
+.finderGuide .go{display:inline-block;margin:16px 20px 8px 0}
+.lit{position:relative;isolation:isolate}
+.lit:after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(230px circle at var(--lx) var(--ly),#ffffff80,transparent);opacity:0;z-index:-1}
+.lit:hover:after{opacity:1}
+@media(max-width:850px){
+ .pilotFeature{grid-template-columns:1fr;gap:24px}
+ .finderGuide>div{grid-template-columns:1fr 1fr}
+ .p1 .mobileTools a{font-size:13px}
+ .specimen dl,#handoff{font-size:15px}
+ .p1 #story{padding-bottom:10px}
+ .mapInput{font-size:12px}
+}
+@media(max-width:540px){
+ .finderGuide>div{grid-template-columns:1fr}
+ .finderGuide summary span{display:block;margin-left:0}
+ .specimen dl{grid-template-columns:40% 60%}
+ .p1 .mobileTools{width:94%}
+ .p1 .choices{flex-wrap:wrap}
+}
+/* Animate the destination without delaying navigation, history or fragment jumps. */
+@media(prefers-reduced-motion:no-preference){
+ body:not(.p1) #main> :is(section,article,div):first-child:not(:target),
+ .localMenu+.sectorHead,.p1 .pitch{animation:pageIn .4s cubic-bezier(.2,.75,.25,1) both}
+ .sectorHead picture img,.pathArt img,.demoHead h2,.labLinks>a{animation:arrive .52s cubic-bezier(.22,.78,.25,1)}
+ @keyframes arrive{from{opacity:.65;scale:.978}}
+ @keyframes pageIn{from{opacity:.55;translate:0 9px}}
+ .lit:after,.mobileTools a,.nodes button,.finderGuide summary,.diagram .mapCore{transition:opacity .22s,background-color .25s,box-shadow .25s}
+ .btn:active,.mobileTools a:active{scale:.98}
+ .roster section:not([hidden]),.p1 .mobileTools~section:not([hidden]):is(#impact,#voice,#planner,#connections),.flyout:not([hidden]),details[open]>p{animation:surfaceIn .28s ease-out}
+ @keyframes surfaceIn{from{opacity:.85;translate:0 5px}}
+}
+.termGrid article{gap:0}
+.diagram:has(#fault[aria-pressed=true]) .mapCore{background:#793427}
+.diagram .statusBar{margin-bottom:20px}
+#main .viewOptions[hidden]{display:none}
+.viewOptions{font-size:15px;margin-bottom:18px}
+.viewOptions summary{cursor:pointer;color:var(--accent);padding-block:12px}
+.viewOptions .caseDay{display:inline-block;padding:12px 0;font-weight:500}
+.viewOptions .perspectives[hidden]{display:none}
+@media(max-width:760px){
+ .p1 .pitch p{font-size:16px}
+ .p1 .choices .btn{padding-inline:12px}
+ .p1 .termGrid article{padding:19px}
+ .p1 .termGrid h3{margin-top:10px}
+ .p1 .termGrid p{line-height:1.38}
+ .p1 #delivery.engagement{padding-block:32px}
+ .p1 .sectorGrid{gap:8px}
+ .p1 .sectorCard .scene{aspect-ratio:2.25}
+ .p1 .sectorCard>div a{min-height:40px;display:inline-flex;align-items:center}
+ .p1 .sectorCard>div{padding-top:0}
+ .p1 .people{gap:18px}
+ .p1 .pilotFeature{padding-block:32px}
+ .p1 .mobileTools{margin-top:8px}
+ .p1 .theatre{padding-top:74px}
+ .p1 .specimen dl{margin-block:14px}
+ .p1 .specimen :is(dt,dd){padding-block:9px}
+ .finderGuide summary{font-size:16px}
+ .dayMode{margin-bottom:0}
+ .viewOptions .perspectives button{min-height:44px}
+}
+@media(max-width:360px){
+ .p1 .choices a{font-size:13px}
+ .p1 .choices .watch svg{width:11px}
+ .p1 .sectorCard .scene{aspect-ratio:1.95}
+ .p1 .mobileTools a{font-size:12px}
+}
+@media(max-width:760px){
+ #talk.heroDock.compactTalk{bottom:clamp(88px,28vh,260px);right:max(10px,env(safe-area-inset-right))}
+}

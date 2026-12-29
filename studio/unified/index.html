@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elnova AI · Desktop and mobile</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f8fc;color:#10131c;font:16px/1.5 system-ui}main{width:min(94%,1620px);margin:auto}h1{font-size:clamp(38px,5vw,80px);letter-spacing:-.065em;margin:36px 0 0}h2{font-size:clamp(24px,3vw,40px);letter-spacing:-.045em;margin:0 0 16px}section{padding:32px 0;border-top:1px solid #dbe1ec}div{display:grid;grid-template-columns:3.51fr 1fr;gap:2vw}img{display:block;width:100%;border-radius:16px;box-shadow:0 8px 32px #1b315518}a{color:#2e44a1;text-decoration:none}p{margin:6px 0 30px}nav{display:flex;gap:12px 24px;flex-wrap:wrap;margin-bottom:32px}@media(max-width:650px){div{display:flex;flex-direction:column;gap:20px}div a:last-child{width:min(100%,390px);margin:auto}}
+</style>
+<main><h1>Elnova AI</h1><p>Desktop and mobile previews · Select an image to see the full capture.</p><nav></nav></main>
+<script>
+for(const [name,key] of [['Homepage','home'],['Industries','industries'],['Workflow','workflow'],['What we build','capabilities'],['Solutions','services'],['Real estate','real-estate'],['Hospitality','hospitality'],['Medical practices','medical'],['Free AI Opportunity Review','review'],['Service walkthrough','walk'],['Interactive floor plan','floor'],['Buyer qualification','board-match'],['Hotel operations','board-hotel'],['Appointment diary','board-medical'],['Workload inputs','inputs'],['Assessment','assessment'],['Impact calculator','impact'],['Free opportunity review','pricing'],['Optional audit','price-audit'],['Implementation','price-build'],["Property viewing journey", "story-real-estate"],["Room 206 guest journey", "story-hospitality"],["Reception journey", "story-medical"],["Test an exception", "service-test"],["Comparison", "comparison"],["Proposal request", "brief"],["Illustrated story", "film"],['Review before sending · fictional example','confirm'],['Careers','careers'],['Footer','footer']]){
+ document.querySelector('nav').insertAdjacentHTML('beforeend','<a href="#'+key+'">'+name+'</a>')
+ document.querySelector('main').insertAdjacentHTML('beforeend','<section id="'+key+'"><h2>'+name+'</h2><div>'+[1366,390].map(w=>'<a href="'+key+'-'+w+'.jpg"><img alt="'+name+' at '+w+' pixels" src="'+key+'-'+w+'.jpg"></a>').join('')+'</div></section>')
+}
+const focus=document.createElement('section')
+focus.id='focused'
+focus.innerHTML='<h2>Focused mobile demos</h2><div style="grid-template-columns:repeat(3,1fr)">'+['real-estate','hospitality','medical'].map(s=>'<a href="focus-'+s+'-390.jpg"><img alt="'+s+' focused board" src="focus-'+s+'-390.jpg"></a>').join('')+'</div>'
+document.querySelector('main').append(focus)
+document.querySelector('nav').insertAdjacentHTML('beforeend','<a href="#focused">Focused mobile demos</a>')
+</script></html>

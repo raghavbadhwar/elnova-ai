@@ -1,0 +1,79 @@
+/* Keep the primary choices in one place, with the example available before scrolling. */
+.p1 .mast{padding-block:clamp(35px,4vw,70px)}
+.p1 .pitch p{margin-block:21px 20px;max-width:min(41vw,545px)}
+.sectorSwitch{display:inline-flex;max-width:100%;border:1px solid #18265518;box-shadow:inset 0 1px 4px #1920350a,0 1px white;border-radius:36px;padding:4px;background:#efeff0;margin-bottom:20px;gap:2px}
+.sectorSwitch button{color:#444851;border-radius:26px;padding:11px 16px;min-height:40px;font-size:15px;font-weight:500;line-height:1.18}
+.sectorSwitch button[aria-pressed=true],.sectorSwitch button:hover{background:white;box-shadow:0 2px 6px #15205017;color:var(--hue)}
+#quickListen{display:inline-flex;align-items:center;gap:10px;color:var(--hue);font-size:15px;font-weight:500;margin-top:10px;min-height:44px}
+#quickListen i{display:flex;align-items:center;gap:3px}
+#quickListen b{height:8px;width:2px;border-radius:4px;background:currentColor}
+#quickListen b:nth-child(even){height:15px}
+#quickListen b:nth-child(3){height:21px}
+#quickListen:hover span{text-decoration:underline;text-underline-offset:5px}
+.p1 .pitch h1{font-size:clamp(56px,6.25vw,103px)}
+.p1[data-industry] .pitch h1{font-size:clamp(52px,5.95vw,98px)}
+#libraryMenu .resetSector{text-align:left;font:500 15px var(--sans);color:#344895;padding:12px 15px;border-radius:13px;min-height:44px}
+#libraryMenu button:hover{background:#edf0fb}
+#directory.folded :is(.filters,.roster){display:none}
+#directory.folded{padding-block:26px;margin:24px auto 34px;border-block:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;gap:16px}
+#directory.folded h2{font-size:clamp(24px,2.7vw,37px);margin:0}
+#allServices{font-size:16px;min-height:44px;padding:10px 18px;background:#151820;color:white;border-radius:26px}
+#guideRequest{color:#2c4295}
+#consult #advance:disabled{opacity:.65}
+#consult #feedback:not(:empty){display:block;padding-top:12px;font:15px/1.4 var(--sans);color:#8b3517}
+#consult #meetingTitle{font-size:clamp(30px,3vw,45px)}
+#consult #proofReceipt{background:#dcefe8;color:#164937;font-weight:500;padding:18px;border-radius:17px}
+#consult #recap{font-size:15px;line-height:1.5}
+#consult :is(#mailBrief,#copyBrief,#alternate){display:inline-block;font-size:14px;text-decoration:underline;text-underline-offset:4px;padding:10px 0}
+#consult .step #afterDemo{margin-top:18px}
+#delivery .scopeChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:8px 0 24px}
+.scopeChoices>div,.phaseCards>div{border-radius:19px;border:1px solid #19254313;background:linear-gradient(135deg,#fff,var(--wash));padding:clamp(18px,2vw,30px)}
+#delivery details h3{font-size:clamp(22px,1.85vw,30px);margin-bottom:9px}
+#delivery details p{font-size:16px;max-width:80ch}
+#delivery .scopeChoices p{padding-bottom:0}
+#delivery details .go{margin-bottom:20px}
+.phaseTabs{display:flex;gap:6px;flex-wrap:wrap;margin-block:6px 20px}
+.phaseTabs button{font:500 15px var(--sans);border:1px solid var(--rule);border-radius:30px;padding:10px 16px;min-height:44px}
+.phaseTabs button[aria-pressed=true]{background:#181b20;color:white}
+.phaseCards{margin:12px 0 28px}
+.phaseCards strong{color:var(--hue);font-size:16px}
+.nextRead{margin:14px 0 28px}
+@media(max-width:1000px){
+ .sectorSwitch button{font-size:14px;padding:10px 12px}
+ .p1 .pitch h1,.p1[data-industry] .pitch h1{font-size:6.2vw}
+}
+@media(max-width:760px){
+ .p1 .mast{padding:28px 0 14px}
+ .p1 .pitch h1,.p1[data-industry] .pitch h1{font-size:min(12.5vw,68px)}
+ .p1 .pitch p{max-width:42ch;margin:16px 0 14px;line-height:1.4}
+ .p1 .pitch .label{margin-bottom:13px}
+ .sectorSwitch{display:flex;max-width:400px;margin-bottom:15px}
+ .sectorSwitch button{padding:8px 3px;font-size:clamp(12px,3.4vw,14px);flex:1;white-space:nowrap}
+ .sectorSwitch button:last-child{flex:1.44}
+ #quickListen{font-size:14px;margin-top:5px}
+ .p1 .object{margin-top:0;width:min(63%,248px)}
+ #delivery .scopeChoices{grid-template-columns:1fr}
+ #directory.folded{flex-wrap:wrap}
+ .phaseTabs button{font-size:14px;padding-inline:12px}
+ #consult .meetingHead{margin-bottom:11px}
+ #consult #meetingTitle{margin-bottom:14px}
+ #consult .meetingFoot{margin-top:14px}
+ #consult #advance{font-size:14px;padding-inline:16px}
+ #consult .dateRow{gap:7px}
+ #consult .dateRow input{padding-inline:5px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .sectorSwitch button,.phaseTabs button{transition:background .22s,color .22s,box-shadow .22s}
+ .phaseCards>div,#proofReceipt,#consult .step:not([hidden]){animation:surfaceIn .26s ease-out}
+ #quickListen.playing b{animation:samplePulse .66s alternate infinite ease-in-out}
+ #quickListen b:nth-child(2n){animation-delay:-.28s}
+ #quickListen b:nth-child(3n){animation-delay:-.49s}
+ @keyframes samplePulse{from{scale:1 .45}to{scale:1 1.22}}
+}
+.planNext{display:block;width:fit-content;margin-top:16px;color:var(--hue);font-weight:500}
+.dayControls .planNext{margin:4px 0;min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:760px){
+ .dayControls .planNext{width:100%}
+ .planActions{position:sticky;bottom:6px;background:#ffffffef;box-shadow:0 4px 19px #1824410d;padding:8px;border-radius:24px;z-index:1}
+}
+#currentExample{font:500 15px var(--sans);color:var(--hue)}

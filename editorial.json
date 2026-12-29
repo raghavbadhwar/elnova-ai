@@ -1,0 +1,259 @@
+{
+  "21": {
+    "title": "Does this workflow need an AI agent?",
+    "category": "Workflow automation",
+    "lead": "A refund request arrives by email. Reading the message, checking the order and issuing the refund are three different jobs. Treating them separately makes the technology choice much easier.",
+    "sections": [
+      [
+        "Write the rules you already know",
+        "Start with the steps a new colleague could follow from a checklist. If an order number is present, look up the order. If the return window has closed, send the case to a reviewer. If nobody has responded by the agreed deadline, remind the owner.",
+        "Those steps have clear inputs and a predictable outcome. A rules-based workflow gives the team a straightforward way to trace what happened when something goes wrong."
+      ],
+      [
+        "Find the point where the path changes",
+        "Consider an email that says “The replacement arrived damaged too. Can someone call me?” It mentions a return, a quality problem and a request for contact. Which team should take it?",
+        "A classification step might be enough to suggest a queue. An agent becomes worth testing when it also needs to decide which records to consult, what information is missing and which permitted action to take next."
+      ],
+      [
+        "Price the mistakes",
+        "Routing a message to the wrong queue causes delay. Issuing a second refund moves money. Give those actions different permissions. A system can prepare a recommendation while a person retains authority to approve payment.",
+        "Include the work of maintaining policies, reviewing escalations and finding incorrect decisions in your running costs."
+      ],
+      [
+        "Run a short decision exercise",
+        "Take a handful of recent requests with identifying details removed. For each step, mark whether the input has a fixed format, whether the rule is known and how costly a mistake would be. Ask two colleagues to work through the ambiguous cases independently.",
+        "If they disagree about the policy, clarify it first. Then automate the predictable steps and use the remaining exceptions as a test set for any proposed agent."
+      ]
+    ],
+    "related": 11
+  },
+  "22": {
+    "title": "A one-week audit of manual work",
+    "category": "Operations",
+    "lead": "Pick a recurring task your team would happily give up. By Friday, you want to know how often it happens, where it waits and how much attention it takes.",
+    "sections": [
+      [
+        "Monday, watch one complete cycle",
+        "Sit with the person who runs the task. Follow a real item from the first email or form through to the final handoff. Include the side spreadsheet, the second login and the message asking someone to confirm a missing detail.",
+        "Give the task a clear finish line. A purchase request might end when the supplier receives an order, several steps after a manager approves it."
+      ],
+      [
+        "Keep a small log for the week",
+        "Use one row per item. Record arrival and completion times, minutes of active work, any repeat work and who handled the handoff. Mark items still open at the end of the week so the slowest cases stay visible.",
+        "Ask who covers the task when its owner is away. If nobody knows, document the steps and agree on a backup before investing in software."
+      ],
+      [
+        "Separate effort from delay",
+        "Add up the hands-on minutes, including corrections once. Compare that total with the time items spend waiting. A request might take minutes to enter and days to approve. Faster data entry would barely change the requester’s experience.",
+        "If this was an unusual week, repeat the log during a more typical period before turning the figures into a budget."
+      ],
+      [
+        "Choose one change to test",
+        "Try a required field for missing details, a clearer approval rule for stalled requests or a checklist for occasional work. Repeated transfers between stable systems are candidates for automation.",
+        "Run the same log again. Compare the effort, delays and rework against the original week. That gives you a basis for deciding whether a larger build is worth investigating."
+      ]
+    ],
+    "related": 10
+  },
+  "23": {
+    "title": "How to tell what an AI agent actually does",
+    "category": "AI agents",
+    "lead": "When a demo ends with “I’ve passed this to sales”, ask to see the sales queue. The next screen can tell you more than the entire conversation.",
+    "sections": [
+      [
+        "Start with the job you need done",
+        "A customer asking about opening hours may need only a reliable answer. A buyer requesting a quote might need someone to check the account, recognise an existing opportunity and assign a follow-up.",
+        "A chat interface can sit in front of either workflow. Even a successful handoff could come from a fixed rule. To understand what you are buying, ask where the software makes a choice and which actions it can take."
+      ],
+      [
+        "Ask for three demonstrations",
+        "First, bring a sample enquiry and a routing rule specific to your business. Ask the vendor to show which rule applies and where the result appears.",
+        "Next, try an ambiguous enquiry. Watch what the reviewer receives. Can they see the original request, the details already checked and the decision they need to make?",
+        "Finally, ask for a failed handoff in a test environment. Check what the customer sees, how the team finds the failure and whether retrying creates a duplicate."
+      ],
+      [
+        "Examine the work behind the conversation",
+        "Ask who updates the source material when a policy changes, who approves new permissions and how a team member can correct a bad decision. Request an example of a change being tested.",
+        "If the team only needs answers, a well-maintained chatbot may cover the job. If it needs action, make a confirmed change in the destination system part of the acceptance test."
+      ]
+    ],
+    "related": 11
+  },
+  "24": {
+    "title": "Where does your data go when you add AI?",
+    "category": "Trust and privacy",
+    "lead": "Trace one customer message from the inbox to the final reply. Along the way, check which systems receive a copy and what remains after the conversation ends.",
+    "sections": [
+      [
+        "Draw the route with a fictional message",
+        "Use an invented customer and order. Mark the inbox, any connected records, the application that assembles the request, the model provider and the system that stores the answer. Include logs, support tools and backups where relevant.",
+        "Beside each stop, write down which fields travel there, where they are processed or stored, and how long a copy may remain. Mark unknowns explicitly."
+      ],
+      [
+        "Who can see each copy?",
+        "Check account permissions and supplier terms together. Include support staff and any other providers involved in processing. Ask whether the task needs the full thread or whether a smaller extract would do.",
+        "Find out how you would learn about a change of model provider. Assign someone to review what that change would mean for access, retention and operating cost."
+      ],
+      [
+        "Could you reconstruct a disputed decision?",
+        "Imagine a customer challenges a declined request. Which policy was in effect? Which records informed the decision? Did a person approve it? Check whether the team can answer those questions from the records it keeps.",
+        "A useful record might include a policy version, a reference to the source, the action and the reviewer. Storing every message again can create a second privacy problem."
+      ],
+      [
+        "Use the map before rollout",
+        "Give each unanswered question an owner. Have the people responsible for privacy, operations and spending review the proposed route together. Repeat the exercise when a supplier or integration changes."
+      ]
+    ],
+    "related": 18
+  },
+  "25": {
+    "title": "From an invoice PDF to a checked record",
+    "category": "Document intelligence",
+    "lead": "An invoice can contain an order date, an issue date and a payment deadline. Reading every date correctly still leaves a question. Which one belongs in the field your team is filling?",
+    "sections": [
+      [
+        "Choose one document family",
+        "Count the documents your team handles in a week and time the work by type. Include the minutes spent correcting mistakes. Look for a group that takes substantial time and shares a recognisable structure.",
+        "For invoices, gather representative examples from different suppliers. Include awkward scans, credit notes and documents that span several pages. Use approved, redacted samples for evaluation."
+      ],
+      [
+        "Define a good record",
+        "Optical character recognition turns marks on a page into text. The next task is to connect that text to the right fields. “Net 30” describes payment terms. A nearby number might be a purchase order reference.",
+        "List the required fields, accepted formats and destination for each value. Identify checks your team already makes, such as matching a supplier to an existing account or reconciling line items with the total."
+      ],
+      [
+        "Give uncertain cases a destination",
+        "If a field is missing, two totals disagree or the invoice number already exists, hold the record for review. Show the reviewer the proposed entry alongside the relevant part of the document. Make it easy to correct the value and record why it changed."
+      ],
+      [
+        "Compare complete records",
+        "Run a fresh sample alongside the existing process before allowing automatic entries. Count records that needed corrections, errors that escaped review and time spent resolving exceptions. A single wrong bank detail deserves separate attention even if every other field was right.",
+        "Use the results to decide which documents can proceed automatically and which need a person. Repeat the test when a new format appears."
+      ]
+    ],
+    "related": 12
+  },
+  "26": {
+    "title": "A better way to build the Monday report",
+    "category": "Reporting and analytics",
+    "lead": "The useful part of a weekly sales meeting might be understanding why a deal slipped. Pulling exports, fixing column widths and emailing the workbook can start well before anyone enters the room.",
+    "sections": [
+      [
+        "Work backwards from the meeting",
+        "Ask the people who read the report which decision they make with it. Find a recurring view with a stable audience, a regular schedule and a consistent calculation. Pipeline reviews, campaign spend and weekly order totals are places to look.",
+        "Retire columns nobody uses. For the remaining figures, record the source, owner, cut-off time and definition. Agree whether a deal counts as won when the contract is signed or when payment arrives."
+      ],
+      [
+        "Write down the assembly steps",
+        "Follow the person who prepares the report. Include filters, currency conversions, duplicate removal and any manual corrections. If someone regularly fixes a value in the spreadsheet, find out where that correction should live.",
+        "The repeatable work can then run on a schedule, from collecting the data and checking totals to formatting the result and distributing it to the intended readers."
+      ],
+      [
+        "Make stale data visible",
+        "A dashboard can refresh while one of its sources is still showing Friday’s figures. Display the last successful update for each source. Decide when to flag a partial report and when to hold it back.",
+        "Test a missing export. A blank file should prompt a check before anyone reads it as a week with no sales."
+      ],
+      [
+        "Keep the interpretation with the team",
+        "Compare the new report with the old one for the same period. Resolve differences at the record level. Once the figures agree, use the meeting to discuss unusual changes, their causes and who will follow up."
+      ]
+    ],
+    "related": 16
+  },
+  "27": {
+    "title": "Does your company appear in AI answers?",
+    "category": "AI search",
+    "lead": "Try asking for a shortlist the way a prospective buyer would. Record which companies appear, what the answer says about them and where the information came from.",
+    "sections": [
+      [
+        "Write a small set of buyer questions",
+        "Start with a category, a buyer and a real constraint. For example, “Which hotels near the station offer late checkout?” Try variations about amenities, pricing and alternatives. Leave your company name out of the discovery questions.",
+        "Run the questions in a fresh conversation on the services your buyers use. You might check ChatGPT, Perplexity or an AI Overview in Google Search when one appears."
+      ],
+      [
+        "Keep mentions and citations separate",
+        "Record the date, product, exact question, companies named, order of appearance and linked sources. A company might feature in the answer while a third-party review gets the link. A page can also be cited without its publisher making the shortlist.",
+        "Open the links. Check whether the cited pages support the description, especially claims about pricing, locations and features. Save errors separately from missing mentions."
+      ],
+      [
+        "Investigate an omission",
+        "Compare the answer with your own public pages. Can a buyer find a direct answer to the question? Are limitations and eligibility clear? Check that structured data agrees with visible content and that independent listings describe the current offer accurately.",
+        "An organic search position measures something different from a mention in a generated answer. Neither one guarantees the other."
+      ],
+      [
+        "Repeat the same questions monthly",
+        "Keep the original wording and record changes to your pages or the search product. Answers can vary between runs. Treat a single result as a clue and look for recurring gaps before changing your content strategy."
+      ]
+    ],
+    "related": 20
+  },
+  "28": {
+    "title": "The Elnova Audit vs. building in-house",
+    "category": "In-house delivery",
+    "lead": "Who should decide what to fix, and who should build it? You can make those decisions separately. Start by looking at the evidence your team already has.",
+    "sections": [
+      [
+        "When the problem is still unclear",
+        "If staff describe delays but disagree about their cause, the first job is to follow the work across teams. Elnova’s paid, fixed-fee audit takes two to three weeks. It covers interviews, workflow mapping and a review of the systems and data involved.",
+        "You receive a ranked account of the problems, a breakdown of their estimated cost and a proposal for the first worthwhile change. If the evidence does not justify a build, the engagement can end there. The audit fee still applies."
+      ],
+      [
+        "When your team already has a head start",
+        "Internal engineers may know the systems, have access to the people doing the work and already understand the exceptions. If they have time to test the problem before committing to a solution, they can run discovery themselves.",
+        "Ask the team to name the workflow owner, show a baseline and describe what would make them stop. Clear answers reduce the case for paying someone else to repeat the exercise."
+      ],
+      [
+        "Compare costs on the same basis",
+        "Count internal time for interviews, investigation and support alongside development. For an external engagement, include staff time spent providing access and checking findings. Elnova credits the full audit fee towards the build if you proceed with us.",
+        "Before choosing a delivery team, decide who will maintain the work after launch. Ask for a handover plan and compare optional ongoing support with the capacity you have internally."
+      ]
+    ],
+    "related": 13
+  },
+  "29": {
+    "title": "Elnova vs. a traditional AI consultancy",
+    "category": "Consulting",
+    "lead": "A board deciding where to invest across several business units needs a different brief from an operations lead trying to clear a backlog. Write down the decision you need to make at the end of the engagement.",
+    "sections": [
+      [
+        "For a specific operational problem",
+        "When the cause needs investigation, Elnova offers a paid audit lasting two to three weeks. We speak with the people doing the work, trace the handoffs and review the systems behind them. The findings rank the problems by estimated cost and identify a first change where the evidence supports one.",
+        "If you proceed, the team that investigated the workflow can build the proposed solution. The full fixed audit fee is credited towards that build. You can also stop after discovery."
+      ],
+      [
+        "For a wider investment decision",
+        "If you need a strategy spanning departments, a review of several vendors or a plan for assigning budgets across initiatives, look for an adviser with that breadth in scope. A consultancy may offer both strategy and implementation. Ask which people and deliverables the proposal includes.",
+        "A separate implementation team can make sense when you have an established engineering partner. Include time for sharing the findings and agreeing on responsibilities."
+      ],
+      [
+        "Put the proposals side by side",
+        "Ask each team who they will interview, how they will estimate cost and what they will deliver if the evidence supports leaving a process alone. Clarify the fee for discovery and what would trigger additional charges.",
+        "Finally, ask who owns the first working version, how staff will check it and who will support it afterwards. Choose the scope that covers the decision and the work you need next."
+      ]
+    ],
+    "related": 10
+  },
+  "30": {
+    "title": "Elnova vs. no-code automation tools",
+    "category": "No-code tools",
+    "lead": "A form arrives and a task appears in a shared queue. If that is the whole job, an existing connector may be enough. The decision gets more interesting when a request arrives twice or fails halfway through.",
+    "sections": [
+      [
+        "Try the existing connector first",
+        "Check whether your tools already support the trigger and action you need. For a stable workflow with low consequences and a clear owner, a no-code setup can be quick to change and straightforward to maintain.",
+        "Look at what your plan includes. Some tools support branching, retries and failure alerts. Test those features against your own examples before deciding you need a custom build."
+      ],
+      [
+        "Test the cases that worry you",
+        "In a test workspace, try a missing field, a duplicate request and an unavailable destination. Can the owner see what happened, correct the record and resume without creating a second task?",
+        "If you need several systems to agree on one record, specific approval rules or a traceable review process, check how clearly the tool can express those requirements. Elnova can scope custom integrations and exception handling where the available connectors fall short."
+      ],
+      [
+        "Compare the work after launch",
+        "For a no-code route, include subscription and usage charges, the time someone spends checking failures and the cost of adapting to changes. For a custom route, include discovery, implementation, handover and ongoing maintenance. Elnova offers continued support as an option.",
+        "Choose the simplest approach that passes the failure tests and has a named person responsible for keeping it running."
+      ]
+    ],
+    "related": 15
+  }
+}

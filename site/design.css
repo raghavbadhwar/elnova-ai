@@ -1,0 +1,235 @@
+/* Shared public-site design. Keep functional status colours and photo overlays local. */
+:root{
+ --paper:#f8f8f6;--ink:#11131a;--muted:#485060;--rule:#1a2f591f;
+ --brand:#324dad;--glow:var(--brand);--mist:#edf2fc;--soft:#eff1f6;
+ --card:clamp(18px,1.7vw,26px);--field:13px;
+ --edge:1px solid var(--rule);--shadow:0 2px 4px #13285904,0 14px 40px -16px #13285924;
+ --glass:linear-gradient(135deg,#fff 12%,#f6f8fe 100%);
+ --page-title:clamp(46px,5.25vw,84px);--section-title:clamp(32px,3.4vw,54px);
+ --lead:clamp(17px,1.38vw,21px);--hero-gap:clamp(40px,4.4vw,76px);
+ --header-edge:88px;--local-height:60px;
+}
+body[class],body[class] main{--hue:var(--brand);--wash:var(--mist);--accent:var(--brand);--rule:#1a2f5926;--lift:var(--shadow);--panel:var(--card)}
+body:not(.p1) main :is(.intro,.detailTitle,.sectorHead,.articleTop,.pathIntro) h1,
+#quiz .intro h1{
+ font:500 var(--page-title)/1.045 var(--sans);letter-spacing:-.062em;color:var(--ink);
+ text-align:left;text-wrap:balance
+}
+main h1 em{font:italic 400 1.14em/.91 var(--display);letter-spacing:-.035em}
+body:not(.p1) main :is(.intro,.detailTitle,.pathIntro)>p,
+body:not(.p1) main .sectorHead>div>p{
+ font:400 var(--lead)/1.52 var(--sans);letter-spacing:-.015em;color:var(--muted)
+}
+body main :is(.intro>.tag,.pathIntro>.label,.crumb>span,.rvTag),
+#quiz .intro .tag,body main .label:not(.contact *) {
+ font:500 12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.085em;color:#303c58
+}
+body main .intro>.tag,#quiz .intro .tag,.crumb>span{
+ display:flex;align-items:center;gap:12px;min-width:0
+}
+body main .intro>.tag:before,.crumb>span:before{
+ content:'';flex:none;width:7px;height:7px;margin-left:4px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px #3949ab14
+}
+body main .intro>.tag,#quiz .intro>.tag{margin:0 0 20px}
+body main .crumb{margin:0 0 26px;display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px}
+body main .crumb .go,body main .sectorCrumb{font:500 15px/1.35 var(--sans);color:var(--brand)}
+body main .crumb>span{border:none;padding:0}
+body main .sectorCrumb{margin-left:auto}
+body main :is(.intro,.pathIntro){padding-block:var(--hero-gap) 36px}
+body:is(.p7,.p8) main .intro{display:block}
+body:is(.p7,.p8) main .intro>p{margin-top:20px;max-width:56ch}
+body main .detailTitle{display:block;text-align:left;padding-block:clamp(28px,3vw,52px) var(--hero-gap)}
+body main .detailTitle :is(h1,p){text-align:left;margin-inline:0;max-width:100%}
+body main .detailTitle p{max-width:56ch;margin-top:22px}
+body main .detailTitle:after,.p3 main .intro:after{
+ filter:brightness(.89) sepia(1) saturate(5) hue-rotate(188deg);opacity:.74
+}
+body main .sectorHead{align-items:center}
+body main .productTitle h1{font:500 clamp(27px,2.7vw,42px)/1.1 var(--sans);letter-spacing:-.05em;color:var(--ink)}
+body main .productTitle{padding-block:28px}
+body main .productTitle a{font-size:15px;font-weight:500}
+body main .termGrid article :is(a,button){display:inline-flex;align-items:center;min-height:44px;margin-top:auto}
+body main .termGrid article p{margin-bottom:18px}
+body main .scenarioReport h2{font-weight:500}
+body main .detailTitle .crumb .sectorCrumb{font-weight:500}
+body main .sectorHead .crumb{margin-bottom:8px}
+body main .articleTop h1{--page-title:clamp(38px,4.05vw,68px);line-height:1.09}
+body main .articleTop .tag,.digest .tag{font:500 12px/1.5 var(--mono);color:var(--brand);letter-spacing:.05em;text-transform:uppercase}
+body:not(.p1) main :is(.split>h2,.invitation h2,.band h2,.contact h2,.calc-intro h2,.trial h2),
+body main :is(.caseHeading,.narrative,.decision,.decisionTable,.lab) h2,
+.p7 .digest>a:first-child h2,.p8 .row strong{
+ font-family:var(--sans);font-weight:500;letter-spacing:-.05em;line-height:1.12
+}
+body main :is(.caseHeading,.decision,.lab,.calc-intro) h2{font-size:var(--section-title)}
+body main .reading>p:not(.story){font:400 clamp(17px,1.36vw,20px)/1.72 var(--sans);letter-spacing:-.01em;color:#363e4c}
+body main .reading .story{font:400 clamp(22px,2vw,30px)/1.4 var(--sans);letter-spacing:-.032em}
+body main .decision{margin-inline:auto}
+body main :is(.decision,.finderGuide,.lab,.diagram,.narrative,.sectorNote,.calc-paper,.before,.specimen,.rvSheet,.termGrid article,.pathCard,.briefCall,.trialSteps>div){
+ background:var(--glass);color:var(--ink);border:var(--edge);border-radius:var(--card);box-shadow:var(--shadow)
+}
+body main :is(.decision,.finderGuide,.lab,.calc-paper){background:linear-gradient(124deg,#edf2ff,#f9fbff 60%,#f2f1fc)}
+body main .finderGuide{padding:18px clamp(16px,2vw,30px);margin-block:8px 22px}
+body main .finderGuide summary{justify-content:start;gap:10px}
+body main :is(.lab,.diagram,.sectorNote,.narrative,.decision,.briefCall,.trialSteps>div) p,
+body main .calc-paper :is(small,th){color:var(--muted)}
+body main .labLinks a,.calc-paper :is(th,td,.calc-stamp){border-color:var(--rule)}
+body main :is(.labLinks a,.calc-value,.diagram .mapInput){color:var(--brand)}
+body main .calc-value{font:500 clamp(30px,3vw,46px)/1.15 var(--sans);letter-spacing:-.055em}
+body main :is(.statusBar button,.nodes button){border:var(--edge);background:white;color:var(--ink)}
+body main .nodes button[aria-pressed=true],body main .diagram .mapCore{background:var(--brand);color:white}
+body main .diagram:has(#fault[aria-pressed=true]) .mapCore,body main #fault[aria-pressed=true]{background:#873d1e;color:white}
+body main .nodes i:after{background:var(--brand)}
+body main .sectorHead .btn,body main .trial .btn,body #calculator .btn,body main .finderGuide #guideRequest,.ticket #run{background:var(--ink);color:white}
+body main :is(.btn,.watch),body:not(.p1) main .btn{font-family:var(--sans);font-weight:500;border-radius:99px;min-height:46px;box-shadow:inset 0 1px 2px #ffffff50,0 4px 13px #10182b12}
+body :is(.sectorSwitch,.phaseTabs,.calc-modes,.calc-cases,.localMenu,.mobileTools,.filters) :is(button,a){min-height:44px}
+body .localMenu{top:var(--header-edge);align-items:center}
+body .localMenu a{display:inline-flex;align-items:center;justify-content:center}
+body main:has(.localMenu) .calc-summary{top:calc(var(--header-edge) + var(--local-height) + 12px)}
+body :is(#planner,#calculator,.finderGuide,.lab,.decision,.process,#consult,.rvInputs) :is(input:not([type=range],[type=checkbox],[type=radio]),select,textarea){
+ border-radius:var(--field);min-height:44px;font-size:16px;box-shadow:inset 0 2px 4px #15204e09
+}
+body :is(a,button,input,textarea,summary,select):focus-visible{outline:3px solid #4767da;outline-offset:3px}
+body :is(.btn,button,a){touch-action:manipulation}
+body #voice{background:linear-gradient(135deg,#ecf1fc,#f7f8fd 58%,#edf1fc);color:var(--ink);padding-block:var(--hero-gap);border-block:var(--edge)}
+body #voice .callCard{background:var(--glass);border:var(--edge);border-radius:var(--card);box-shadow:var(--shadow)}
+body #voice :is(span,time,em,.callStep small,a,li[aria-current] span){color:var(--brand)}
+body #voice :is(small,p,li){color:var(--muted);border-color:var(--rule)}
+body #voice li[aria-current]{color:var(--ink);border-color:var(--brand)}
+body #voice button{background:var(--ink);fill:white;box-shadow:var(--shadow)}
+body #voice .callWave:before{background:linear-gradient(to right,var(--brand) var(--elapsed,0%),#969fb6 var(--elapsed,0%))}
+body #voice .callWave:focus-within{outline-color:var(--brand)}
+.missing{min-height:92vh}
+.missing .label{margin:52px 0 18px}
+.missing .actions{margin-top:28px;gap:20px;flex-wrap:wrap;font-size:16px}
+@media(min-width:1000px){
+ body main .detailTitle{padding-right:26%}
+ body main .detailTitle:after{top:26%;height:58%;width:23%}
+ body main .detailTitle .crumb{margin-right:-35%}
+}
+@media(max-width:999px){
+ body main .detailTitle{padding-inline:0}
+ body main .detailTitle:after{display:none}
+}
+@media(max-width:760px){
+ :root{--page-title:clamp(36px,10vw,56px);--header-edge:74px;--hero-gap:32px;--section-title:clamp(29px,7.5vw,38px)}
+ body main .articleTop h1{--page-title:clamp(32px,9vw,48px)}
+ body main :is(.intro,.pathIntro,.detailTitle){padding-block:32px 24px}
+ body main .crumb{gap:12px;margin-bottom:20px}
+ body main .crumb>span{font-size:11px;gap:8px}
+ body main .sectorCrumb{margin:0}
+ body main .localMenu{overflow:auto;justify-content:flex-start;scrollbar-width:none}
+ body main .localMenu a{flex:none;padding-inline:10px;white-space:nowrap}
+ body main .finderGuide summary span{margin:0}
+ body main .finderGuide summary{flex-wrap:wrap}
+ body .sectorSwitch button{padding-inline:clamp(7px,2vw,11px)}
+ body main .decision{width:calc(100% - 40px)}
+ .missing .object{position:static}
+}
+
+/* Shared workspaces and the closing handoff to the footer. */
+body main .workspace,body main .tiles .scoreTile{
+ background:linear-gradient(125deg,#edf1fc,#f3f5fb);color:var(--ink);
+ --muted:#424c64;--surface:#f3f5fb;border:var(--edge);border-radius:var(--card)
+}
+body main .workspace :is(.handoff,.renewal,.reportPage,.exchange,.evidence,.rehearse,.question){
+ border-radius:var(--card);box-shadow:var(--shadow);background:white;color:var(--ink);--muted:#485060
+}
+body main :is(.log,.evidenceLog,.question) :is(p,li,time,.ordinary){color:var(--muted);border-color:var(--rule)}
+body main .evidenceLog time{color:var(--brand)}
+body main .lab h2{font-style:normal}
+body main .lab h2 em{font:italic 400 1.1em/1 var(--display)}
+body main .tiles .scoreTile p{color:var(--muted)}
+body[class] main .contact{
+ color:var(--ink);--muted:#414c65;--surface:#eef2fc;--rule:#18234a24;
+ background:radial-gradient(ellipse at 25% 110%,#dbe5ff,transparent 70%),#f1f4fb;
+ border-top:var(--edge)
+}
+body main .contact .btn,body main .contact .btn:hover{background:var(--ink);color:white}
+body main .contact a:not(.btn){background:none;color:var(--brand)}
+body main .contact .btn:focus-visible{outline-color:var(--brand)}
+body main .contact:before{opacity:.15}
+
+/* Sector journeys, shared with the three solution families. */
+body:is(.p33,.p12,.p15,.p16,.p20) main {--brand:#146456;--mist:#e0f3ed}
+body:is(.p31,.p13,.p17,.p18,.p19) main {--brand:#584199;--mist:#eeeaff}
+body .instantNote{font:400 14px/1.5 var(--sans);color:var(--muted);margin-top:14px}
+body main .contact a.go{display:inline-flex;align-items:center;min-height:44px;padding-inline:4px}
+body main .sectorHead .actions{gap:12px 20px;flex-wrap:wrap}
+body main .sectorHead .actions .go{color:var(--brand);min-height:44px;display:inline-flex;align-items:center}
+body main .routes{padding-block:clamp(38px,5.3vw,90px);scroll-margin-top:156px}
+body main :is(.routes,.sectorClose) h2{font:500 clamp(34px,4.1vw,72px)/1.06 var(--sans);letter-spacing:-.055em;margin:16px 0 26px;text-wrap:balance}
+body main :is(.routes,.sectorClose) h2 em{font:italic 400 1.12em/.95 var(--display);letter-spacing:-.03em;color:var(--brand)}
+.routeOptions{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.routeOptions button{border:1px solid var(--rule);background:white;border-radius:30px;min-height:44px;padding:8px 18px;font:500 15px/1.3 var(--sans)}
+.routeOptions button[aria-pressed=true]{border-color:var(--brand);background:var(--brand);color:white}
+.routeStage,.sectorClose{display:grid;grid-template-columns:1fr 1fr;border:var(--edge);box-shadow:var(--shadow);border-radius:var(--card);overflow:hidden;background:white}
+.routeStage>div{min-width:0;padding:clamp(26px,3.1vw,60px)}
+.routeArt{display:flex;flex-direction:column;justify-content:center;position:relative;isolation:isolate;background:linear-gradient(140deg,var(--mist),#fbfcff);overflow:hidden}
+.routeArt:before{content:'';position:absolute;inset:-12%;z-index:-1;background:url('/family-0.svg') center 25%/100% auto no-repeat;opacity:.35;transform:rotate(-16deg)}
+.p33 .routeArt:before{background-image:url('/family-1.svg')}
+.p31 .routeArt:before{background-image:url('/family-2.svg')}
+.routeArt small{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--brand)}
+.routeArt blockquote{font:500 clamp(26px,2.45vw,44px)/1.15 var(--sans);letter-spacing:-.045em;margin:18px 0 38px;max-width:24ch;text-wrap:balance}
+.routeSlip{display:flex;align-items:center;gap:14px;background:#ffffffeb;box-shadow:inset 0 0 0 1px white,0 18px 35px -22px #14245860;border-radius:18px;padding:20px}
+.routeSlip svg{width:36px;fill:none;stroke:var(--brand);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;flex:none}
+.routeSlip div{display:grid;gap:4px;font:400 16px/1.3 var(--sans)}
+.routeSlip span,.routeSteps span{color:var(--muted);font-size:15px}
+.routeSlip div:last-child{margin-left:auto;padding-left:15px;border-left:1px dashed var(--rule);text-align:right;white-space:nowrap}
+.routeSlip b{font:500 19px var(--sans);letter-spacing:-.04em}
+.routeSteps ol{list-style:none;padding:0;margin:0;counter-reset:route}
+.routeSteps li{position:relative;display:grid;gap:4px;padding:0 0 22px 54px;font:500 18px/1.32 var(--sans);counter-increment:route}
+.routeSteps li:before{content:'0' counter(route);position:absolute;inset:0 auto auto 0;display:grid;place-items:center;border-radius:50%;width:36px;height:36px;font:13px var(--mono);color:var(--brand);background:var(--mist)}
+.routeSteps li:not(:last-child):after{content:'';position:absolute;left:18px;bottom:3px;top:39px;border-left:1px dashed var(--brand);opacity:.5}
+.routeSteps span{line-height:1.5;font-weight:400}
+.routeSteps .actions{display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap}
+.routeSteps .go{color:var(--brand);display:inline-flex;align-items:center;min-height:44px}
+body main .sectorClose{grid-template-columns:1fr auto;align-items:center;gap:26px;padding:clamp(24px,4vw,68px);margin-block:38px;background:linear-gradient(115deg,#fff,var(--mist))}
+.sectorClose p{max-width:60ch;color:var(--muted);font:400 17px/1.5 var(--sans)}
+@media(max-width:940px){
+ .routeStage,body main .sectorClose{grid-template-columns:100%;justify-items:stretch}
+ .sectorClose button{justify-self:start}
+ .routeArt blockquote{max-width:30ch}
+}
+@media(max-width:560px){
+ .routeOptions{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+ .routeOptions button{font-size:13px;padding:7px 4px;border-radius:13px}
+ .routeStage>div{padding:22px 16px}
+ .routeSlip{gap:8px;padding:14px 11px}
+ .routeSlip svg{width:24px}
+ .routeSlip div,.routeSlip span{font-size:13px}
+ .routeSlip div:last-child{padding-left:7px}
+ .routeSlip b{font-size:16px}
+ .routeSteps li{padding-left:43px}
+ .routeArt blockquote{margin-bottom:22px}
+ .routeSteps .actions{gap:12px}
+ .routeSteps .btn{font-size:14px;padding-inline:14px}
+ body .instantNote{font-size:12px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .routeRecord:not([hidden]) .routeSlip{animation:slipIn .38s cubic-bezier(.2,.8,.3,1)}
+ @keyframes slipIn{from{opacity:.3;transform:translateY(10px) rotate(-1deg)}}
+ .routeOptions button,.offerGrid .offerTop img{transition:transform .22s,box-shadow .22s}
+ .routeOptions button:hover,.offerGrid .offerTop:hover img{transform:translateY(-2px)}
+ .routeOptions button:active,body main .btn:active{transform:scale(.98)}
+}
+body main .termGrid article:before{content:'';width:100%;height:55px;margin-bottom:22px;background: url('/family-0.svg') left center/contain no-repeat}
+body main .termGrid article:nth-child(2):before{background-image:url('/family-1.svg')}
+body main .termGrid article:nth-child(3):before{background-image:url('/family-2.svg')}
+body main .termGrid article h3{margin-top:14px}
+body main .termGrid article .go{margin-top:auto;min-height:44px}
+body main .termGrid article small{font-size:12px;line-height:1.5}
+body main .termGrid article p{line-height:1.5}
+body main .termGrid article:nth-child(2) small{color:#146456}
+body main .termGrid article:nth-child(3) small{color:#584199}
+body main .pathCard:nth-child(2) .pathCopy span{color:#146456}
+body main .pathCard:nth-child(3) .pathCopy span{color:#584199}
+body main .routes .routeOptions button:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+@media(max-width:600px){
+ body main .localMenu a{padding-inline:7px;font-size:12px}
+ body main .routeSteps li{padding-right:14px}
+ body main .routeSteps span{font-size:14px}
+ body main .routeStage .actions{font-size:14px}
+ body main .sectorHead .actions{gap:8px 16px}
+ body main .sectorHead .btn{padding-inline:16px}
+ body main .termGrid article:before{height:38px;margin-bottom:12px}
+}

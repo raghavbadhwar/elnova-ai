@@ -1,0 +1,283 @@
+/* The original light theme, with quieter reading surfaces and clear primary actions. */
+:root{
+ --paper:#fafaf8;--ink:#101114;--muted:#454851;--mist:#f0f4ff;
+ --brand:#2948bc;--blue:#3154d9;--rule:#d9dce2;--card:18px;
+ --lift:0 2px 4px #1e243009,0 12px 32px #202b4910;
+ --section-gap:clamp(48px,5.25vw,86px);--ease:cubic-bezier(.22,.7,.28,1)
+}
+body{background:var(--paper)}
+::selection{background:#dbe4ff;color:var(--ink)}
+body :is(h1,h2,h3){text-wrap:balance}
+body main p{text-wrap:pretty}
+body main :is(output,.total,.termGrid,.rvStat,.visualBoard,.bars){font-variant-numeric:tabular-nums}
+body header,body header.compact{background:#ffffffdb;backdrop-filter:blur(22px) saturate(125%);box-shadow:0 5px 23px #141b2a0a,0 0 0 1px #16192515,inset 0 -1px 3px #2932470a}
+body header #nav :is(#catalog,#offersMenu,.flyout){background:#fdfdfc;box-shadow:0 16px 44px #16234812,0 1px 4px #1619250b}
+body header #catalog img{object-position:center 43%}
+body header #catalog [href*="/medical"] img{object-position:center 35%}
+body :is(main,header) .btn:not(.secondary):not(.ghost){letter-spacing:-.018em}
+body :is(header .bar,.pitch,.contact) .btn{
+ background:linear-gradient(160deg,#292b32 0%,#111319 65%);color:white;
+ box-shadow:inset 0 1px 2px #ffffff40,inset 0 -1px 1px #0002,0 2px 4px #11131b12,0 7px 15px #11131b0d
+}
+body.p1 .mast .pitch h1{letter-spacing:-.07em;line-height:.99}
+body.p1 .mast .pitch h1 em{letter-spacing:-.044em}
+body.p1 main .mast .pitch p{max-width:41ch;line-height:1.52;color:#41444d}
+body.p1 .mast .sectorSwitch{background:#eff0f2;border-color:#191e2b0d;box-shadow:inset 0 1px 3px #17233c0c,0 1px 1px white}
+body.p1 .mast .sectorSwitch button[aria-pressed=true]{box-shadow:0 1px 4px #2025371c,inset 0 1px 0 white;color:#1e3479}
+body.p1 .mast .instantNote{font-size:13px}
+body.glass-active .mast .object:before{bottom:1%;left:9%;right:9%;filter:blur(7px);background:radial-gradient(ellipse,#172d5938,transparent 69%)}
+body main .sectorCard .scene{border-radius:16px;box-shadow:0 2px 6px #0d142810}
+body main .sectorCard .scene:after{background:linear-gradient(180deg,transparent 24%,#07112118 41%,#09101ac9 100%)}
+body main .sectorCard .scene .tryScene{padding:7px 11px;border-radius:7px;background:#fffffff2;backdrop-filter:none;font-weight:500}
+body main .sectorCard .scene h3{letter-spacing:-.045em}
+body main .sectorCard .scene small{font-size:clamp(14px,1.04vw,16px)}
+body main .sectorCard>div>a,.people a{min-height:44px;align-items:center;display:inline-flex}
+body main .sectorCard>div>a:last-child{color:var(--muted)}
+body #workflow .ticket{background:#fffffff2;box-shadow:0 8px 30px #1419221a;border-radius:16px}
+body #workflow .theatre{border-radius:20px}
+body main :is(.process,.pilotFeature,.rvFeature,.people,.careerRoles,.intro,.pathIntro) h2{letter-spacing:-.053em}
+body main :is(.intro,.detailTitle,.pathIntro,.articleTop,.careerHero) p{line-height:1.56;max-width:58ch}
+body main :is(.digest,.playbooks,.evidence) article,body main :is(.reviewCompare,.decision,.fieldTest,.dataMap>div,.specimen,.planSheet,.capGrid>div,.tiles>div){border-radius:16px;box-shadow:var(--lift);border-color:var(--rule)}
+body main :is(.fieldTest,.reviewCompare,.decision){background:linear-gradient(115deg,#fff,#f5f7fb)}
+body main :is(.articleTop,.careerHero,.founders,.digest,.playbooks) img{border-radius:14px}
+body main .reading p{line-height:1.68}
+body main .reading h2{margin-bottom:18px}
+body main .reading .chapters a,body main .chapters a{min-height:44px}
+body main #delivery.engagement{background:linear-gradient(#f4f6fa,#fafaf8);color:var(--ink)}
+body main :is(#delivery,.careerRoles) .termGrid{gap:clamp(20px,3.2vw,54px)}
+body main :is(#delivery,.careerRoles) .termGrid article:nth-child(n){
+ background:transparent;border:none;border-top:1px solid #bbc1cc;border-radius:0;
+ box-shadow:none;padding:23px 0 10px
+}
+body main :is(#delivery,.careerRoles) .termGrid article:before{display:none}
+body main :is(#delivery,.careerRoles) .termGrid article h3{margin-top:22px;font-size:clamp(30px,3vw,50px);letter-spacing:-.055em}
+body main :is(#delivery,.careerRoles) .termGrid article small{color:#454851;font-size:13px}
+body main #delivery .termGrid article:first-child{border-top:2px solid #3154d9}
+body main #delivery .termGrid article:first-child h3{color:#2848bb}
+body main #delivery details summary{font-weight:500;letter-spacing:-.02em}
+body main #delivery .termGrid article :is(button,a){min-height:44px}
+body.p2 main .pathCards .pathCard{border:0;border-radius:0;background:transparent;box-shadow:none;padding:0}
+body.p2 main .pathCards{gap:clamp(16px,2vw,36px)}
+body.p2 main .pathCards .pathArt{border-radius:16px;box-shadow:inset 0 1px 2px #3047730a;border:0}
+body.p2 main .pathCards .pathCopy{padding:22px 1px 0}
+body.p2 main .pathCards .pathCopy h2{font-size:clamp(22px,2.05vw,34px);letter-spacing:-.05em}
+body main .serviceTrail b{transition:color .24s}
+body .walk .walkVisual{display:block;width:100%;max-width:460px;height:auto;margin:8px auto;color:var(--family,#2948bc)}
+.walkVisual g{opacity:.55}
+.walkVisual g.isStep{opacity:1}
+.walkVisual .isStep rect{fill:currentColor}
+.walkVisual .isStep path{stroke:#fff}
+.walkVisual .track{stroke-dasharray:295;stroke-dashoffset:calc(295 - var(--walk-step,0)*147.5)}
+body main :is(.estimate,.calcInputs,.planSheet,.reviewCompare) :is(input:not([type=range]),select){border-radius:10px}
+input[type=range]{accent-color:var(--brand);min-height:32px}
+body footer.siteEnd{background:linear-gradient(#fdfdfc 10%,#f1f4fb);border-top:1px solid #181e2c12}
+body footer.siteEnd .footSignature{padding-top:clamp(18px,2.4vw,46px)}
+body footer.siteEnd .footGrid{row-gap:26px}
+body footer .footMeta{border-color:#19233821}
+body #environment[data-room] > img{object-position:50% 40%}
+body #environment[data-room="hospitality"] > img{object-position:43% 40%}
+body main .sectorPitch p{max-width:43ch;line-height:1.54}
+body :is(.sectorPitch,.contact,.people,.pilotFeature) .go{min-height:44px;display:inline-flex;align-items:center}
+body :is(#opportunity,#consult) :is(input,textarea,select):focus-visible{outline:2px solid #3154d9;outline-offset:2px}
+@media(max-width:760px){
+ body.p1 .mast .pitch h1{font-size:clamp(40px,11.5vw,64px);line-height:1.01}
+ body.p1 .mast .pitch p{font-size:16px}
+ body.p1 .mast .pitch .sectorSwitch{width:100%;max-width:410px}
+ body.p1 main .mast .pitch .choices{gap:10px}
+ body.p1 main .mast .pitch .choices .watch{font-size:14px}
+ body.p1 .mast .pitch .instantNote{margin-top:10px}
+ body.p2 main .pathCards .pathCard{padding-block:16px;border-top:1px solid var(--rule);align-items:center}
+ body.p2 main .pathCards .pathCopy{padding:0 0 0 12px}
+ body.p2 main .pathCards .pathCopy h2{font-size:clamp(18px,5vw,24px)}
+ body main #delivery .termGrid article h3,body main .careerRoles .termGrid article h3{margin-top:12px}
+ body main .termGrid article p{margin-bottom:8px}
+ body main #delivery .termGrid{gap:16px}
+ body :is(input,textarea,select):not([type=range]){font-size:16px}
+ body .siteEnd .footMeta{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+ body main .sectorCard .scene small{font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-motion=paused]) :is(.btn,.watch,.go){transition:transform .2s var(--ease),box-shadow .22s,color .2s}
+ html:not([data-motion=paused]) :is(.btn,.watch):active{transform:scale(.977);transition-duration:.11s}
+ html:not([data-motion=paused]) .btn span[aria-hidden]{transition:translate .22s var(--ease)}
+ html:not([data-motion=paused]) .btn:hover span[aria-hidden]{translate:2px -2px}
+ html:not([data-motion=paused]) .walkVisual :is(g,.track){transition:opacity .35s,stroke-dashoffset .5s var(--ease)}
+ html:not([data-motion=paused]) .walkVisual rect{transition:fill .3s}
+ html:not([data-motion=paused]) #nav .flyout:not([hidden]){animation:openPanel .26s var(--ease)}
+ @keyframes openPanel{from{opacity:0;translate:0 -5px}}
+}
+/* Keep controls clear of the subject in tightly cropped mobile photography. */
+@media(max-width:600px){
+ body main .sectorHead #environment[data-room="real-estate"]:not(:has([aria-pressed=true]))>img{object-position:65% 25%}
+ body main .sectorHead #environment .askScene{right:8px;top:8px;font-size:12px;min-height:44px;padding-inline:11px}
+ body .sectorHead .sectorPitch h1{overflow-wrap:break-word}
+ body.p1 main .mast .pitch .choices a{min-height:44px}
+}
+@media(max-width:359px){
+ body.p1 main .mast .pitch .choices .btn{font-size:13px;padding-inline:12px}
+ body.p1 main .mast .pitch .choices .watch{font-size:13px}
+}
+body .sectorSwitch{position:relative;isolation:isolate}
+body .sectorSwitch:before{content:"";position:absolute;z-index:-1;inset:4px auto 4px 0;background:white;border-radius:24px;width:var(--choice-width,0);translate:var(--choice-left,0);box-shadow:0 1px 4px #2025371c;opacity:0}
+body .sectorSwitch.hasChoice:before{opacity:1}
+body.p1 .mast .sectorSwitch.hasChoice button[aria-pressed=true]{background:transparent;box-shadow:none}
+#estimate[data-count]{position:relative;color:transparent}
+#estimate[data-count]:after{content:attr(data-count);position:absolute;inset:0;color:var(--ink)}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-motion=paused]) .sectorSwitch:before{transition:translate .36s var(--ease),width .36s var(--ease),opacity .2s}
+ html:not([data-motion=paused]) .estimate .bars i:after{transition:width .32s var(--ease)}
+}
+@media(max-height:500px) and (orientation:landscape){
+ body :is(#opportunity,#consult)[open]{max-height:94dvh;overflow:auto;overscroll-behavior:contain}
+ body :is(#opportunity,#consult) :is(input,select,textarea){scroll-margin-block:64px}
+}
+
+/* Links into the three service examples, kept on the same grid as the review. */
+.capabilities{display:grid;grid-template-columns:2fr 3fr;gap:6%;padding-block:var(--section-gap);border-top:1px solid var(--rule)}
+.capabilities h2{margin-top:18px;letter-spacing:-.05em}
+.capabilities a{display:grid;grid-template-columns:24% 1fr auto;gap:4%;align-items:center;padding-block:20px;font:500 clamp(20px,1.9vw,31px)/1.18 var(--sans);letter-spacing:-.04em}
+.capabilities a+a{border-top:1px solid var(--rule)}
+.capabilities img{width:100%;aspect-ratio:2;object-fit:contain}
+.capabilities small:not(.label){display:block;font:400 15px/1.45 var(--sans);letter-spacing:-.01em;margin-top:6px;color:var(--muted)}
+.capabilities a:hover{color:var(--brand)}
+.studioCaption{grid-column:2;font:12px/1.4 var(--sans);color:var(--muted)}
+body main .careerHero:has(.studioCaption){row-gap:10px}
+body main .careerHero>img{object-fit:cover}
+body main :is(.rvFeature,.people,.engagement,.process) h2{letter-spacing:-.047em}
+body main .process .workflowSettings{margin-top:16px;border-block:1px solid var(--rule);padding:0}
+body main .process .workflowSettings summary{font:500 15px/1.4 var(--sans);padding-block:14px;cursor:pointer;color:var(--brand)}
+body main .process .workflowSettings[open]{padding-bottom:14px}
+body main .process .workflowSettings label{margin:6px 0}
+body main .process .workflowSettings select{font-size:16px}
+body #workflow .ticket{box-shadow:0 10px 32px #171b2621}
+body main :is(.reading,.chapters,.decisionTable) p{max-width:68ch;text-wrap:pretty}
+body .glassJourney{transition:opacity .48s var(--ease)}
+body:has(dialog[open],.estimate:focus-within,#calculator:focus-within) .glassJourney{opacity:.15}
+body:has(.reading,.boardSheet[open]) .glassJourney{opacity:.36}
+body:has(.visualBoard:focus-within,.walk:focus-within) .glassJourney{opacity:.24}
+body .siteEnd .footSignature text{letter-spacing:-.046em}
+@media(max-width:760px){
+ .capabilities{display:block;padding-block:30px}
+ .capabilities a{grid-template-columns:19% 1fr auto;min-height:92px}
+ .capabilities small:not(.label){font-size:14px}
+ .studioCaption{grid-column:1}
+ body.p1 main #workflow{gap:12px}
+ body.p1 #workflow h2{order:0;margin:0 0 5px}
+ body.p1 #workflow .theatre{order:1}
+ body.p1 #workflow .parallelChoice{order:2;margin:0;align-self:center}
+ body.p1 #workflow #stages{order:3}
+ body.p1 #workflow #quickListen{order:4;margin:0}
+ body.p1 #workflow .workflowSettings{order:5;margin:0}
+ body.p1 #workflow .workflowSettings select+select{margin-top:10px}
+ body.p1 main .sectorGrid .scene{aspect-ratio:1.65}
+ body.p1 #workflow .ticket{padding:19px 16px}
+ body.p1 #workflow #story{min-height:unset}
+ body.p1 #workflow .ticket .controls{flex-wrap:wrap}
+ body.p1 .mast .pitch .choices{flex-wrap:wrap}
+ body .reviewDock:not([hidden]){bottom:max(12px,env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-motion=paused]) .capabilities a img{transition:transform .48s var(--ease)}
+ .capabilities a:is(:hover,:focus-visible) img{transform:scale(1.08)}
+}
+
+/* Compare commercial terms side by side with the selected deliverable. */
+body.p1 main #delivery.engagement{background:transparent;padding-block:clamp(36px,4vw,68px);scroll-margin-top:0}
+#delivery .priceIntro,#delivery .termsExplorer{display:grid;grid-template-columns:43fr 54fr;gap:6%;align-items:center}
+#delivery .priceIntro{margin-bottom:clamp(22px,2.6vw,42px);align-items:end}
+#delivery .priceIntro h2{font-size:clamp(38px,4.3vw,66px);line-height:1.08;margin:16px 0 0}
+#delivery .priceIntro h2 em{letter-spacing:-.025em}
+#delivery .priceIntro p{margin:0;max-width:50ch;font-size:clamp(16px,1.36vw,20px);color:var(--muted);line-height:1.5}
+#delivery .termsExplorer{margin-bottom:36px;align-items:stretch}
+body main #delivery .termGrid{display:grid;grid-template-columns:1fr;gap:0;margin:0;border-bottom:1px solid var(--rule);align-content:center;align-self:center}
+#delivery .termGrid button{display:grid;grid-template-columns:2.3em 1fr auto;align-items:center;text-align:left;color:var(--ink);border:0;border-top:1px solid var(--rule);background:transparent;padding:clamp(20px,2.4vw,38px) 0;transition:color .22s}
+#delivery .termGrid span,#delivery .termPaper small{font:500 12px/1.4 var(--mono);color:#50586c;letter-spacing:.045em;text-transform:uppercase}
+#delivery .termGrid b{font:500 clamp(19px,1.85vw,28px)/1.18 var(--sans);letter-spacing:-.043em}
+#delivery .termGrid i{font:500 14px/1.3 var(--sans);margin-left:10px;color:var(--muted)}
+#delivery .termGrid button[aria-pressed=true]{border-top-color:#3154d9;box-shadow:inset 0 1px #3154d9}
+#delivery .termGrid button:is(:hover,[aria-pressed=true]),#delivery .termGrid button[aria-pressed=true] :is(i,span){color:#2749c4}
+#delivery .termGrid button[aria-pressed=true] i:after{content:" →"}
+#delivery .termPaper{position:relative;isolation:isolate;overflow:hidden;border-radius:22px;background:linear-gradient(125deg,#fff 13%,#f5f8ff 70%,#e4ebff);border:1px solid #d9e1f1;box-shadow:0 12px 36px #273c7110,inset 0 1px 0 white;padding:clamp(24px,2.65vw,42px)}
+#delivery .termPaper:after{content:"";position:absolute;top:-4%;right:-7%;width:42%;height:33%;background:url('/family-0.svg') center/contain no-repeat;opacity:.6;z-index:-1}
+#delivery .termPaper:has(#auditTerms:not([hidden])):after{background-image:url('/family-1.svg')}
+#delivery .termPaper:has(#buildTerms:not([hidden])):after{background-image:url('/family-2.svg')}
+#delivery .termPaper small{display:block;color:#2749ac;max-width:66%}
+#delivery .termPaper h3{font:500 clamp(25px,2.22vw,36px)/1.15 var(--sans);letter-spacing:-.045em;margin:30px 0 10px}
+#delivery .termPaper p,#delivery .termPaper ul{font:400 clamp(15px,1.16vw,18px)/1.48 var(--sans);margin:0;color:var(--muted)}
+#delivery .termPaper ul{padding:0;margin:18px 0 24px;list-style:none;color:var(--ink)}
+#delivery .termPaper li{display:flex;gap:10px;margin-top:7px}
+#delivery .termPaper li:before{content:"✓";color:var(--brand)}
+#delivery .termPaper .btn{background:#101114;color:white;font-size:15px;padding:13px 20px}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-motion=paused]) #delivery .termPaper>div:not([hidden]){animation:termsIn .36s var(--ease)}
+ @keyframes termsIn{from{opacity:.2;translate:0 6px}}
+}
+@media(max-width:850px){
+ #delivery .priceIntro,#delivery .termsExplorer{display:flex;flex-direction:column;align-items:stretch;gap:14px}
+ #delivery .termGrid{width:100%}
+ #delivery .termGrid button{padding:15px 0;grid-template-columns:26px 1fr auto}
+ #delivery .termGrid b{font-size:clamp(16px,4.65vw,20px)}
+ #delivery .termGrid i{font-size:13px}
+ #delivery .termPaper{padding:20px}
+ #delivery .termPaper h3{margin-top:23px}
+ #delivery .termPaper ul{margin:14px 0 17px}
+ #delivery .termGrid button[aria-pressed=true] i:after{content:" ↓"}
+}
+
+/* Keep the subject in frame above the workflow record. */
+body.p1 #workflow .theatre{align-items:end;padding-top:clamp(105px,11vw,178px)}
+#workflow #sceneImage{background-position:center 24%;transform-origin:center 22%;transform:scale(var(--frame,1))}
+#workflow .ticket{position:relative;overflow:hidden}
+#workflow .ticket:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--hue);transform:scaleX(var(--progress,.25));transform-origin:left}
+body:has(.termsExplorer:focus-within,#workflow .theatre:focus-within) .glassJourney{opacity:.26}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-motion=paused]) #workflow #sceneImage{transition:transform 1.4s var(--ease)}
+ html:not([data-motion=paused]) #workflow .ticket:before{transition:transform .45s var(--ease)}
+}
+@media(max-width:760px){
+ body.p1 #workflow .theatre{padding:94px 10px 10px;min-height:0}
+ body.p1 #workflow #stages{gap:0 8px}
+ body.p1 #workflow #stages button{line-height:1.25}
+ body.p1 #workflow #stages span{margin-right:6px}
+}
+@media(max-width:360px){
+ body.p1 main #delivery.engagement{padding-top:20px}
+ #delivery .priceIntro{gap:9px;margin-bottom:16px}
+ #delivery .termGrid button{padding:13px 0}
+ #delivery .termPaper{padding:16px}
+ #delivery .termPaper h3{font-size:23px;margin-top:16px}
+}
+
+/* Each pricing element follows its own viewport entry, including in the stacked layout. */
+@keyframes priceArrival {
+  from { opacity: .25; translate: 0 var(--lift, 14px); scale: var(--start-scale, 1) }
+  to { opacity: 1; translate: 0 0; scale: 1 }
+}
+@supports (animation-timeline: view()) and (animation-range: entry 0% cover 20%) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    html:not([data-motion=paused]) #delivery :is(.priceIntro, .termGrid button, .termPaper):not(:focus-within) {
+      animation: priceArrival 1ms ease-out both;
+      animation-timeline: view(block);
+      animation-range: entry 0% cover var(--arrival, 18%);
+    }
+    #delivery .termGrid button { --lift: 8px; --arrival: 14% }
+    #delivery .termPaper { --lift: 22px; --start-scale: .98; --arrival: 28% }
+  }
+}
+
+/* Reserve the tallest panel so changing steps never shifts the FAQs. */
+#delivery .termPaper { display: grid; grid-template-columns: minmax(0, 1fr) }
+#delivery .termPaper > div { grid-area: 1 / 1 }
+#delivery .termPaper > div[hidden] { display: block !important; visibility: hidden; pointer-events: none }
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion=paused]) #delivery .termGrid button { position: relative }
+  html:not([data-motion=paused]) #delivery .termGrid button[aria-pressed=true] {
+    border-top-color: var(--rule); box-shadow: none;
+  }
+  html:not([data-motion=paused]) #delivery .termGrid button[aria-pressed=true]::before {
+    content: ""; position: absolute; inset: -1px 0 auto; height: 2px;
+    background: #3154d9; transform-origin: left; animation: priceRule .42s var(--ease);
+  }
+}
+@keyframes priceRule { from { transform: scaleX(0) } }
+#delivery .termsExplorer { position: relative }

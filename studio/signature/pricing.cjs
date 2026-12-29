@@ -1,0 +1,23 @@
+const {chromium}=require('playwright-core'),assert=require('assert')
+;(async()=>{const b=await chromium.launch({executablePath:process.env.CHROME})
+try{await Promise.all([320,390,768,1024,1366].map(async width=>{
+ const p=await b.newPage({viewport:{width,height:width===1366?780:844},reducedMotion:'reduce'})
+ p.setDefaultTimeout(18000);p.on('pageerror',e=>{console.log(e.message);process.exitCode=1})
+ await p.goto('http://127.0.0.1:'+(process.env.ELNOVA_PORT||8796)+'/?industry=real-estate&task=0#delivery')
+ await p.evaluate(()=>document.fonts.ready)
+ await p.waitForTimeout(430)
+ const pick=p.locator('#delivery .termGrid button')
+ for(const [i,id] of ['reviewTerms','auditTerms','buildTerms'].entries()){
+  await pick.nth(i).click()
+  assert(await p.isVisible('#'+id))
+  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+  if(process.env.T)await p.screenshot({path:process.env.T+'/price'+i+'-'+width+'.jpg',quality:91})
+ }
+ await pick.nth(2).press('ArrowDown'); await p.click('#reviewTerms button')
+ assert(await p.isVisible('#opportunity')); await p.keyboard.press('Escape')
+ await pick.nth(2).click();await p.click('#buildTerms a[href="#planner"]');await p.waitForSelector('#planner:visible')
+ await pick.nth(1).click()
+ await p.click('#auditTerms .btn')
+ await p.waitForURL(u=>u.pathname==='/audit/'&&u.searchParams.get('industry')==='real-estate'&&u.searchParams.get('task')==='0')
+ console.log(width,'ok')
+}))}finally{await b.close()}})()

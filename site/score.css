@@ -1,0 +1,84 @@
+/* Scorecard — from one workflow to eight independent observations */
+#quiz .intro,#quiz .report{max-width:1220px}
+#quiz .intro{display:grid;grid-template-columns:1.05fr 1fr;column-gap:5%;align-items:start;justify-items:start}
+#quiz .intro>*{grid-column:1;min-width:0}
+#quiz .intro h1{font-size:clamp(50px,6.25vw,88px);font-weight:400;letter-spacing:-.044em;line-height:1.02}
+#quiz .intro p{max-width:40ch;margin-top:22px}
+#quiz .intro .note{max-width:49ch;letter-spacing:0}
+#quiz .intro .route-map{grid-area:1/2/6/3;align-self:center;justify-self:stretch;display:grid;grid-template-columns:1fr auto;gap:18px}
+#quiz .route-map svg{width:100%;height:100%;min-width:0}
+#quiz ol{padding:0;list-style:none}
+#quiz .route-map ol{display:grid;grid-template-rows:repeat(8,1fr)}
+#quiz .route-map li{display:flex;align-items:center;font-size:clamp(16px,1.52vw,21px);letter-spacing:-.015em;min-height:42px}
+#quiz .btn{min-height:50px;padding:12px 24px;border-radius:40px}
+#quiz .btn:disabled{background:#676762;color:white}
+#quiz .step{padding-block:clamp(36px,4.5vw,76px)}
+#quiz .prompt{max-width:760px}
+#quiz .tag{letter-spacing:0;font:14px/1.4 var(--mono);margin-bottom:18px}
+#quiz .prompt .tag{display:flex;justify-content:space-between;gap:10px}
+#quiz .journey{display:grid;grid-template-columns:repeat(8,1fr);gap:7px}
+#quiz .journey i{display:block;height:4px;background:var(--rule);border-radius:2px}
+#quiz .journey .answered{background:var(--ink)}
+#quiz .journey .current{background:var(--paper);outline:1.5px solid var(--ink)}
+#quiz .prompt h1{font-size:clamp(33px,3.7vw,52px);font-weight:400;letter-spacing:-.034em;line-height:1.1;margin:clamp(24px,3vw,42px) 0 28px;text-wrap:pretty}
+#quiz label{display:flex;gap:18px;align-items:center;font-size:clamp(17px,1.6vw,21px);padding:15px;border-top:1px solid var(--rule);cursor:pointer}
+#quiz label:last-child{border-bottom:1px solid var(--rule)}
+#quiz label:has(:checked){background:var(--ink);color:var(--paper)}
+#quiz input{width:21px;height:21px;flex:none;accent-color:var(--ink)}
+#quiz label:has(:checked) input{accent-color:white}
+#quiz label:focus-within{outline:2px solid var(--ink);outline-offset:2px;position:relative;z-index:1}
+#quiz input:focus-visible{outline:none}
+#quiz .actions{display:flex;justify-content:space-between;gap:14px;align-items:center;margin-top:26px}
+#quiz #back{min-height:46px;font-size:16px}
+#quiz .score-sheet{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center}
+#quiz .score-sheet h1{margin:0;font-size:clamp(24px,2.4vw,36px);line-height:1.14;font-weight:400;letter-spacing:-.028em}
+#quiz .score-sheet h1 span{display:block;font-size:clamp(74px,8.25vw,116px);letter-spacing:-.045em;margin:8px 0 18px;font-variant-numeric:tabular-nums}
+#quiz .score-sheet p{max-width:40ch}
+#quiz .breakdown li{display:grid;grid-template-columns:6.5em 1fr auto;align-items:center;gap:16px;min-height:37px}
+#quiz .points{font:14px var(--mono)}
+#quiz .track{display:block;height:1px;background:#a5a59f;position:relative}
+#quiz .track span{display:block;background:var(--ink);height:3px;position:absolute;top:-1px}
+#quiz .track span:after{content:"";position:absolute;top:50%;right:0;transform:translate(50%,-50%);width:9px;height:9px;border-radius:50%;background:var(--ink)}
+#quiz .report aside{background:var(--ink);color:var(--paper);padding:clamp(22px,3vw,46px);margin-top:40px;border-radius:14px;display:grid;grid-template-columns:1fr 1fr;column-gap:8%;align-items:start;justify-items:start}
+#quiz .report aside h2{grid-row:1/4;margin:0;font-size:clamp(29px,3.1vw,43px);font-weight:400;letter-spacing:-.028em;line-height:1.12}
+#quiz .report aside strong{font-size:21px;font-weight:500;line-height:1.3}
+#quiz .report aside p{color:#dadad6}
+#quiz .report aside h2+p{margin-top:0}
+#quiz .report aside a{margin-top:12px;color:inherit}
+#quiz .report .edit{min-height:54px;gap:18px}
+#quiz .edit strong{color:var(--muted);font-weight:400;margin-top:5px}
+@media(max-width:850px){
+ #quiz .intro{display:block}
+ #quiz .intro .route-map{margin-top:32px;max-width:520px}
+ #quiz .route-map li{min-height:31px}
+ #quiz .intro h1{max-width:12ch}
+ #quiz .intro p{max-width:50ch}
+ #quiz .score-sheet{display:block}
+ #quiz .breakdown{margin-top:28px}
+ #quiz .report aside{display:block;margin-top:28px}
+ #quiz .report aside h2{margin-bottom:22px}
+}
+@media(max-width:500px){
+ #quiz .tag{font-size:13px}
+ #quiz .intro h1{font-size:clamp(41px,11vw,52px)}
+ #quiz .intro .note{font-size:15px}
+ #quiz .breakdown li{font-size:16px;min-height:33px}
+ #quiz .points{font-size:13px}
+ #quiz .btn{font-size:16px;padding-inline:17px}
+ #quiz .actions{gap:10px}
+ #quiz .report .actions{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:no-preference){
+ #quiz .track span{animation:mark-score .4s ease-out}
+ @keyframes mark-score{from{width:0}}
+}
+@media(forced-colors:active){
+ #quiz .journey i,#quiz .track{border:1px solid CanvasText}
+ #quiz .journey .answered,#quiz .track span{border:2px solid CanvasText}
+}
+#quiz .review{margin-top:28px}
+#quiz .edit{display:flex;width:100%;justify-content:space-between;align-items:center;padding:16px 8px;text-align:left;border-top:1px solid var(--rule)}
+#quiz .edit:hover{background:var(--soft)}
+#quiz .edit strong{display:block}
+#quiz .edit span:last-child{text-decoration:underline}
+#quiz aside a:focus-visible{outline-color:white}

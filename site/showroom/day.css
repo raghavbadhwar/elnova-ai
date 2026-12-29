@@ -1,0 +1,68 @@
+.dayMode{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.dayMode>*{display:inline-flex;align-items:center;font:500 16px var(--sans);padding:10px 17px;border-radius:40px;min-height:44px;color:var(--accent)}
+.dayMode a{margin-left:auto}
+.dayMode button[aria-pressed=true]{background:var(--accent);color:white}
+.dayMode button:hover,.dayControls button:hover{text-decoration:underline;text-underline-offset:4px}
+.dayMode :focus-visible,.dayControls :focus-visible{outline-color:var(--accent)}
+.day{display:grid;grid-template-columns:1.04fr 1fr;background:white;border:1px solid var(--rule);color:var(--accent);border-radius:14px;overflow:hidden}
+.dayPhoto{display:flex;align-items:flex-end;background-color:var(--wash);background-size:cover;background-position:center;position:relative;padding:clamp(18px,3vw,52px)}
+.dayPhoto:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 18%,#131712ac)}
+.dayChat{position:relative;width:100%;display:grid;gap:10px}
+.dayChat small,.dayScript small{font:14px/1.45 var(--mono);letter-spacing:0}
+.dayChat small{color:white;background:var(--accent);padding:6px 12px;border-radius:5px;justify-self:start}
+.dayChat p{padding:13px 18px;background:white;color:var(--ink);border-radius:14px 14px 14px 2px;width:fit-content;max-width:min(88%,38ch);font:400 clamp(16px,1.35vw,21px)/1.36 var(--sans)}
+.dayChat b{display:block;font:500 13px/1.6 var(--mono);margin-bottom:3px}
+.dayChat .reply{justify-self:end;background:var(--accent);color:white;border-radius:14px 14px 2px 14px}
+.dayScript{padding:clamp(24px,3.6vw,68px);display:flex;flex-direction:column;min-height:clamp(480px,39vw,640px)}
+.dayRail{display:flex;gap:6px;margin-bottom:36px}
+.dayRail i{background:var(--wash);height:5px;flex:1}
+.dayRail .filled{background:var(--accent)}
+.dayNews small{color:var(--accent)}
+.dayNews h3{font:400 clamp(36px,3.6vw,64px)/1.02 var(--book);letter-spacing:-.04em;margin:14px 0 20px}
+.dayNews p{font:400 clamp(17px,1.4vw,22px)/1.45 var(--sans);max-width:39ch}
+.dayNews .staffNote{border-top:1px solid var(--rule);padding-top:14px;margin-top:14px;font-size:16px}
+.dayControls{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding:30px 0 14px}
+.dayControls button{padding:10px 18px;min-height:46px;font-size:16px;border-radius:30px;border:1px solid var(--rule)}
+.dayControls button:first-child{background:var(--accent);color:white;border-color:var(--accent)}
+.dayControls [data-day=restart]{border:none;padding-inline:6px}
+.dayScript .dayFoot{font:14px/1.4 var(--sans);color:var(--muted)}
+#studio .rota{display:grid;grid-template-columns:1fr 2fr 2fr;align-items:stretch;margin-block:20px;gap:5px}
+#studio .rota>*{display:grid;align-items:center;padding:10px;border-radius:5px;font-size:16px;background:var(--wash)}
+#studio .rota b,#studio .rota .reserved{background:var(--accent);color:white}
+#studio .rota span{color:var(--muted);background:var(--paper)}
+#studio .rota button{border:1px solid var(--accent)}
+#studio .patient{padding:20px;background:var(--wash);border-radius:8px;margin-block:16px}
+#studio .patient h4{margin-top:0}
+#studio .patient select{width:100%}
+#studio .slotGrid small{display:block}
+@media(prefers-reduced-motion:no-preference){
+ .dayNews h3,.dayChat p:last-child{animation:arrive .26s ease-out}
+ @keyframes arrive{from{opacity:.25;transform:translateY(5px)}}
+}
+@media(max-width:800px){
+ .day{grid-template-columns:1fr}
+ .dayMode{gap:2px}
+ .dayMode>*{font-size:15px;padding:9px 11px}
+ .dayMode a{margin:0}
+ .dayPhoto{min-height:200px;padding:16px}
+ .dayChat{gap:5px}
+ .dayChat p{font-size:15px;padding:8px 12px}
+ .dayChat b{display:inline;margin-right:8px}
+ .dayScript{min-height:0;padding:20px}
+ .dayRail{margin-bottom:12px}
+ .dayNews h3{font-size:31px;margin:8px 0 12px}
+ .dayControls{padding-top:18px}
+ .dayControls button{font-size:15px;padding:9px 12px}
+ #studio .rota>*{font-size:14px;padding:6px}
+}
+#demo:has(.day:not([hidden])) .onlyStudio{display:none}
+#studio .activity{padding:16px 20px;margin-top:16px;border-left:3px solid var(--accent);background:var(--wash);font-size:16px}
+#studio .activity ul{margin:8px 0;padding-left:20px}
+#studio .activity li{margin-block:4px}
+#studio .thread :is(p,small){overflow-wrap:anywhere}
+@media(max-width:540px){
+ .dayChat p:not(:last-child):not(:nth-last-child(2)){display:none}
+ .dayChat small{display:block}
+ .dayPhoto{min-height:188px}
+ .dayMode{justify-content:space-between}
+}

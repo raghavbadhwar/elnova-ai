@@ -1,0 +1,29 @@
+.sectionPicker{display:none}
+@media screen and (max-width:760px){
+  body main .localMenu:has(.sectionPicker){width:90%;overflow:visible}
+  body main .localMenu:has(.sectionPicker) a{display:none}
+  .sectionPicker{display:flex;flex:1;align-items:center;justify-content:space-between;padding-left:14px;color:#515b70;font:500 14px var(--sans)}
+  body main .sectionPicker select{width:auto;min-height:44px;padding:0 14px;border:0;border-radius:28px;background:#eaf0ff;color:#2344a8;font:500 16px var(--sans);cursor:pointer}
+  body.p1 main .sectorGrid .sectorCard{flex-basis:100%}
+}
+.askFromMenu{display:none}
+#talk.parked{visibility:hidden}
+@media screen and (max-width:1000px){
+  header.open #nav .askFromMenu{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;border-top:1px solid var(--rule);font:500 17px var(--sans);color:var(--brand)}
+  .askFromMenu:before{content:"";width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,#7698ff 45%,#172363)}
+}
+@media screen and (max-width:760px){
+  .sectionPicker small{font:12px var(--mono);color:#515b70;margin:0 auto 0 10px}
+  header.readingDown:not(.open):not(:focus-within) .bar{height:50px}
+  body:has(header.readingDown:not(.open):not(:focus-within)) .localMenu{top:64px}
+  header.readingDown:not(.open):not(:focus-within){margin-bottom:8px}
+  body .open #nav{max-height:calc(100dvh - 84px - env(safe-area-inset-bottom));overscroll-behavior:contain}
+  @media(prefers-reduced-motion:no-preference){body .localMenu{transition:top .3s}}
+}
+@media screen and (max-width:360px){.sectionPicker small{margin-left:5px;font-size:11px}}
+@media screen and (max-height:480px){body main .localMenu{position:relative;top:auto!important}}
+.siteEnd .askFromFooter{font:500 15px var(--sans);display:inline-flex;align-items:center;min-height:44px;color:var(--brand)}
+.siteEnd .askFromFooter:hover{text-decoration:underline}
+@media(min-width:761px){
+  #talk.edgeTalk{width:48px;height:48px;min-height:48px;font-size:0;gap:0;justify-content:center;padding:0;right:12px}
+}

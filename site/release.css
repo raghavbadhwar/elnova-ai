@@ -1,0 +1,57 @@
+/* Keep the initial path short. Supporting tools open from their section or a direct link. */
+body.p1 .mast .pitch .instantNote{margin:14px 0 0;color:var(--muted)}
+body .mast #stillMotion{position:absolute;right:0;bottom:4px;margin:0;font:13px var(--sans);color:#47516a}
+body #workflow #quickListen{margin:10px 0 0;padding:0;background:none;border:0;align-self:start}
+body #workflow #quickListen .listen{margin:0;font:500 15px var(--sans);color:var(--brand)}
+body.p1 .mobileTools{position:relative}
+.toolCaption{display:none}
+body.p1 main .mobileTools:not(.toolOpen){margin:0 auto 32px}
+body.p1 main .mobileTools:not(.toolOpen) a:hover{background:white}
+body .labLinks a{border-color:#d8dfed}
+body .roster .groupTitle{grid-row:1/span 6}
+body .roster .walk{padding:clamp(18px,2.25vw,34px);border-radius:20px;border:var(--edge);background:linear-gradient(125deg,#fff 10%,color-mix(in srgb,var(--family,#3553ba) 8%,white));margin:0 0 16px;box-shadow:var(--shadow)}
+.walk h3,.fieldTest h3{margin:14px 0 20px;font:500 clamp(22px,2vw,32px)/1.12 var(--sans);letter-spacing:-.04em}
+.walk [role=group]{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.walk button{border:var(--edge);border-radius:32px;min-height:44px;padding:7px 17px;background:#fff;color:#273851;font:500 15px var(--sans)}
+.walk button[aria-pressed=true]{background:var(--family,#304cbb);color:white}
+body .roster .walk p{min-height:3em;font:400 17px/1.5 var(--sans);color:#30415a;margin:18px 0 0}
+body .roster .tour{padding:0 0 16px;border:0;box-shadow:none;background:none}
+body .roster .tour .go{font-size:17px}
+body .finderGuide #guidePair{display:block;margin:18px 0 0;color:#253e91;font-size:18px}
+body .finderGuide #guideChoice{margin:8px 0 16px}
+.fieldTest{margin:36px 0;padding:clamp(22px,3.2vw,48px);border:var(--edge);border-radius:var(--card);background:var(--glass)}
+.reading .fieldTest p{font:400 17px/1.55 var(--sans);color:#394760;margin:10px 0 14px}
+.fieldTest button{min-height:44px;color:var(--brand);font:500 16px var(--sans)}
+body .careerHero{display:grid;grid-template-columns:1fr .96fr;align-items:center;gap:6%;padding-block:var(--section-gap)}
+body .careerHero h1{font:500 var(--page-title)/1.05 var(--sans);letter-spacing:-.062em;margin:22px 0}
+body .careerHero img{width:100%;height:auto;border-radius:var(--card);box-shadow:var(--shadow)}
+.careerHero p,#interest p{font:400 var(--lead)/1.5 var(--sans);color:var(--muted);margin:16px 0 24px}
+.careerRoles{border-top:var(--edge);padding-top:var(--section-gap)}
+.careerRoles h2{margin-bottom:28px}
+#interest label{display:grid;font-size:15px;gap:8px;max-width:380px;margin-bottom:18px}
+#careerArea{font:16px var(--sans);background:white;border-radius:14px;padding:12px;color:var(--ink);border:var(--edge)}
+#interest p:last-child{font-size:15px;margin-bottom:0}
+@media(max-width:760px){
+ body .careerHero{display:flex;flex-direction:column;gap:26px;padding-block:32px}
+ body .careerHero h1{font-size:clamp(37px,10.8vw,55px)}
+ body .mast #stillMotion{right:0;bottom:1px;font-size:12px}
+ body.p1 main .mobileTools:not(.toolOpen){margin-bottom:22px}
+ body.p1 main .people{gap:18px}
+ body.p1 main .people p{font-size:16px;line-height:1.45;margin:6px 0}
+ body.p1 .people h3{font-size:21px}
+ body.p1 main .engagement .termGrid{gap:12px}
+ body.p1 main .termGrid article{padding:18px}
+ body.p1 main .termGrid article h3{font-size:25px;margin-block:8px}
+ body.p1 main .termGrid article p{font-size:16px;line-height:1.4;margin:6px 0}
+ body.p1 main #delivery details summary{padding-block:16px;min-height:52px}
+ body .walk button{font-size:14px;padding:6px 11px}
+ body .roster .walk p{font-size:16px;min-height:4.5em}
+ body .roster .walk [role=group]{gap:4px}
+ body .roster .walk{padding:16px}
+ body main .reading .fieldTest{padding:19px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .walk button{transition:background .22s,color .22s}
+ .walk:has(button:focus) p{animation:workflowReveal .24s ease-out}
+ @keyframes workflowReveal{from{opacity:.5;transform:translateY(4px)}}
+}

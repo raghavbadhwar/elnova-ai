@@ -1,0 +1,172 @@
+#talk{position:fixed;right:clamp(16px,3vw,52px);bottom:22px;z-index:9;display:flex;align-items:center;gap:10px;background:linear-gradient(145deg,#2c3655,#101117 65%);border:1px solid #fff7;border-radius:46px;color:white;padding:0 19px 0 9px;min-height:52px;box-shadow:inset 0 1px 2px #fff4,0 5px 20px #1d27462b;font:500 15px var(--sans);transition:translate .22s}
+#talk:hover{translate:0 -3px}
+body:has(dialog[open],header.open,#catalog:not([hidden])) #talk{visibility:hidden}
+#reception,#calendar{border-radius:28px;border:1px solid #fff;background:linear-gradient(155deg,#fff 20%,#f3f5fb);box-shadow:0 20px 100px #19274c38;color:var(--ink);padding:26px;width:min(94vw,480px);max-height:93dvh;font-size:16px}
+#reception{margin:auto 3vw 3vh auto}
+#reception::backdrop,#calendar::backdrop{background:#17203c44;backdrop-filter:blur(7px)}
+.liveHead,.deskPrefs,.deskFoot,.entry,#ideas{display:flex;gap:10px;align-items:center}
+.liveHead{font-size:22px;font-weight:600;letter-spacing:-.055em}
+.liveHead img{width:27px}
+.liveHead strong{font-weight:600}
+.shut,#resetDesk{margin-left:auto}
+.shut,.entry button{flex:none;background:#1016230a;display:grid;place-items:center;border-radius:50%;width:42px;height:42px;font:24px/1 var(--sans)}
+#resetDesk{font-size:14px;font-weight:400;letter-spacing:0;color:#485062}
+#resetDesk+.shut{margin-left:4px}
+.deskPrefs,.deskFoot{justify-content:space-between;margin-top:16px;font-size:14px}
+.deskPrefs select,#guestInfo input{padding:10px;border:1px solid #15182022;color:inherit;font:16px var(--sans);background:white;border-radius:14px;max-width:70%}
+.deskFoot button:not(.btn),#speak,#resetDesk{min-height:42px}
+#dialogue{height:clamp(150px,34dvh,380px);overflow-y:auto;overscroll-behavior:contain;padding:14px 2px;display:flex;flex-direction:column;gap:12px}
+#dialogue>div{font-size:16px;line-height:1.4;max-width:91%;padding:14px 16px;border-radius:19px 19px 19px 3px;overflow-wrap:anywhere;align-self:start;background:#e9ecf4}
+#dialogue .visitor{background:#1d2337;color:white;align-self:end;border-radius:19px 19px 3px}
+#dialogue :is(button,a),#propose,#receipt a,#trySlots{display:block;text-decoration:underline;text-underline-offset:4px;font-size:15px;font-weight:500;margin-top:10px}
+#trySlots{font-size:14px;color:#505774}
+#ideas{gap:6px;flex-wrap:wrap;margin-bottom:12px}
+#ideas button,.datePills button,.timeGrid button{font-size:14px;border:1px solid #171a3026;border-radius:20px;background:#ffffff96;padding:9px 12px;min-height:40px}
+.entry{padding:6px;background:white;border:1px solid #19204b22;border-radius:42px}
+.entry input{min-width:0;width:100%;font:16px var(--sans);border:none;background:none}
+.entry #ask,.timeGrid [aria-pressed=true],.datePills [aria-pressed=true]{color:white;background:#172036}
+.entry button.listening{background:#a32726;color:#fff}
+#deskStatus,#slotStatus{font-size:13px;margin-top:12px;line-height:1.4}
+#deskStatus{min-height:36px}
+#reception .deskFoot{margin-top:4px}
+#calendar{width:min(94vw,540px)}
+.sampleNote{margin:24px 0 10px;font:13px var(--mono)}
+#calendarTitle{font:italic 46px/1.04 var(--display);margin-bottom:16px}
+#calendar button:disabled{opacity:.55;cursor:default}
+.datePills,.timeGrid{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap}
+#guestInfo{font-size:14px}
+#guestInfo input{display:block;max-width:100%;width:100%;margin:5px 0 12px}
+#receipt{background:#e8edf7;padding:18px;border-radius:18px;margin-top:16px;overflow-wrap:anywhere}
+#calendar .btn{padding:0 16px}
+#environment{position:relative;isolation:isolate;grid-column:1/-1;overflow:hidden;min-height:clamp(420px,37vw,620px);margin-top:18px;display:flex;justify-content:space-between;align-items:end;gap:20px;padding:clamp(20px,3vw,54px);border-radius:26px;color:white}
+body main .sectorHead #environment img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;aspect-ratio:auto;filter:none;z-index:-2;margin:0;object-position:center 46%;border-radius:0}
+#environment:before{content:'';position:absolute;inset:0;background:linear-gradient(65deg,#17100c91,transparent 70%);z-index:-1}
+#environment>div{padding:26px;border-radius:20px;width:min(100%,420px);box-shadow:inset 0 1px 1px #fff4,0 18px 36px #0002;backdrop-filter:blur(22px);border:1px solid #fff4}
+#environment small{font:12px var(--mono);color:inherit}
+#environment h2{font:italic clamp(38px,3.4vw,60px)/1.1 var(--display);margin:14px 0}
+.sectorHead #environment p{font:16px/1.45 var(--sans);color:inherit;margin:14px 0 0;min-height:68px}
+#environment button{font-size:15px;min-height:44px;border:1px solid #fff7;border-radius:32px;padding:9px 16px}
+#environment .askScene{background:#ffffffe8;backdrop-filter:blur(12px);color:#15171b;box-shadow:var(--lift)}
+.viewSelector{background:#3122158a}
+.floorPlan{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:4px}
+#environment .floorPlan button{border-radius:2px;padding:10px 4px;min-height:60px}
+#environment [aria-pressed=true],#environment button:hover{color:#181c1d;background:white}
+.keyCard{background:linear-gradient(125deg,#0e2b22e8,#1e4434ab);outline:1px solid #f1ddad73;outline-offset:-8px}
+#environment .keyCard small{color:#f4e3be}
+.keyCard>div,.clinicDesk>div{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.clinicDesk{background:#f4fbffeb;color:#10344b}
+#environment .clinicDesk button{border-color:#183f5b66}
+#environment .clinicDesk [aria-pressed=true]{background:#10344b;color:white}
+.evidence{padding-block:var(--space)}
+.evidence>div{display:grid;grid-template-columns:1fr 1fr;gap:5%;margin:32px 0}
+.evidence img{width:100%;aspect-ratio:1.42;object-fit:cover;border-radius:18px}
+.evidence small{font-size:13px}
+.evidence strong{display:block;font:italic 40px var(--display);margin:18px 0 10px}
+.evidence a{display:inline-block;font-size:16px;margin:10px 30px 0 0;text-decoration:underline;text-underline-offset:6px}
+footer{padding-bottom:64px}
+@media(max-width:760px){
+ #talk{min-height:44px;padding-inline:14px;font-size:14px;bottom:12px;right:12px}
+ #reception,#calendar{padding:18px;border-radius:22px;margin:auto;max-height:96dvh}
+ #environment{flex-direction:column;align-items:start;justify-content:end;min-height:470px;padding:14px;gap:12px}
+ #environment>div{padding:18px}
+ #environment button{font-size:14px;padding:9px 12px}
+ #environment .askScene{align-self:end}
+ .evidence>div{display:block}
+ .evidence img{margin-top:28px}
+ #ideas button{padding:7px 10px;font-size:13px}
+ .liveHead{font-size:20px}
+ .deskFoot{flex-wrap:wrap}
+ #dialogue{height:30dvh}
+ #calendarTitle{font-size:38px}
+}
+@media print{#talk{display:none}}
+#talk.compactTalk{width:48px;height:48px;min-height:48px;font-size:0;gap:0;justify-content:center;padding:0;right:12px}
+#dialogue{height:clamp(214px,36dvh,380px)}
+#dialogue>div{flex:none}
+#dialogue:focus-visible{outline-offset:0}
+@media(max-width:760px){
+ #talk.compactTalk{width:43px;height:43px;min-height:43px;right:7px;bottom:7px}
+ #dialogue{height:clamp(170px,34dvh,330px)}
+ #dialogue>div{font-size:15px;padding:12px}
+ #reception .deskPrefs{margin:10px 0}
+}
+
+/* Glass ribbon and local audio feedback */
+.deskOrb{display:block;flex:none;position:relative;width:33px;aspect-ratio:1;border-radius:50%;background:radial-gradient(ellipse at 28% 20%,white,transparent 28%),radial-gradient(circle at 75% 81%,#b4e8ff,#4d63e6 38%,#131c59 75%);box-shadow:inset 0 0 4px 1px #eff8ff,0 0 12px #758de74d}
+.deskOrb:before,.deskOrb:after{content:'';position:absolute;inset:8% 30%;border:2px solid #faffffed;border-radius:50%;transform:rotate(36deg);box-shadow:0 0 5px #c3e9ff}
+.deskOrb:after{transform:rotate(-41deg) scale(.91);border-color:#d8f1ffb0}
+#reception{background:radial-gradient(ellipse at 0 0,#dbe4ff75,transparent 36%),linear-gradient(145deg,#fffffff5,#f7f9ffed);backdrop-filter:blur(24px)}
+#reception[open]{display:flex;flex-direction:column}
+#reception>*{flex:none}
+#reception #dialogue{flex:1 1 auto;min-height:132px}
+#reception .liveHead{padding-bottom:14px;border-bottom:1px solid #1b2e6419}
+#reception .deskPrefs{margin-block:12px 0}
+#speak[aria-pressed=true]{color:#2047bd}
+#reception #ideas{margin:8px 0}
+#dialogue .assistant{background:#ffffffdf;box-shadow:0 2px 10px #17203c0a,inset 0 0 0 1px #17203c0f}
+#dialogue .assistant button{color:#223fa3;min-height:32px}
+#reception .entry:focus-within{border-color:#405ce8;box-shadow:0 0 0 4px #344cf017}
+#reception .entry input:focus{outline:none}
+#reception .deskFoot{border-top:1px solid #17203c1a}
+#reception #human{font-weight:500}
+#practice{color:#444d68}
+.deskWave{display:none}
+#reception[data-phase]:not([data-phase=""]) .deskWave{display:flex;align-items:center;gap:12px;color:#23409c;font:500 13px var(--sans);margin-block:5px}
+.deskWave canvas{display:none;width:65%;height:26px}
+[data-phase=Listening] canvas{display:block}
+[data-phase]:not([data-phase=Listening]) .deskWave:before{content:'';width:8px;height:8px;border-radius:50%;background:#405ce8}
+#callTopics:not([hidden]){display:grid;grid-template-columns:1fr 1.1fr;gap:12px}
+#callTopics label{min-width:0}
+#consult .include{margin:0}
+#availability{color:#424862}
+#consult #availability:empty,#consult #feedback:empty{display:none}
+#consult #openTimes{margin-top:16px;justify-content:center;width:100%}
+#consult .meetingFoot:has(#previous[hidden]) #advance{width:100%;justify-content:center}
+#consult[data-slots] .meetingFoot:has(#previous[hidden]){margin-top:4px}
+#consult[data-slots] #previous[hidden]+#advance{background:transparent;color:#293960;box-shadow:none;border:0}
+#consult :is(select,input):focus-visible,#calendar input:focus-visible{outline:2px solid #3450ce;outline-offset:2px}
+#consult #recap{line-height:1.55}
+#receipt a{width:fit-content}
+@media(prefers-reduced-motion:no-preference){
+ #reception[open],#calendar[open],#consult[open]{animation:deskIn .32s cubic-bezier(.18,.78,.22,1)}
+ #dialogue>div,#consult .step:not([hidden]),#receipt:not([hidden]){animation:deskIn .24s ease-out}
+ #reception[data-phase]:not([data-phase=""]) .deskOrb,#talk:hover .deskOrb{animation:orbGlow 1.8s ease-in-out infinite alternate}
+ #reception[data-phase]:not([data-phase=""]) .deskOrb:before{animation:orbTilt 1.2s ease-in-out infinite alternate}
+ .deskWave:before{animation:orbGlow .72s ease-in-out infinite alternate}
+ @keyframes deskIn{from{opacity:0;transform:translateY(9px)}}
+ @keyframes orbGlow{to{scale:1.09;box-shadow:inset 0 0 5px 1px #eff8ff,0 0 14px 3px #5276ff6e}}
+ @keyframes orbTilt{to{transform:rotate(144deg)}}
+}
+@media(max-width:760px){
+ #reception{width:100%;height:100dvh;max-width:none;max-height:none;margin:0;border:0;border-radius:0;padding:max(14px,env(safe-area-inset-top)) 16px max(12px,env(safe-area-inset-bottom))}
+ #reception .liveHead{padding-bottom:10px}
+ #talk.compactTalk{bottom:max(10px,env(safe-area-inset-bottom));right:10px;width:46px;height:46px}
+ #talk .deskOrb{width:31px}
+ #consult #advance,#calendar #confirmSlot{font-size:15px;padding-inline:16px}
+ #consult #callTopics{grid-template-columns:1fr;gap:0;margin-block:10px}
+ #consult #callTopics label{margin:6px 0}
+ #consult #callTopics select{margin-top:4px}
+ #consult #meetingTitle{margin-bottom:10px}
+ #consult .meetingHead{margin-bottom:14px}
+ #consult .meetingFoot{margin-top:15px;flex-wrap:wrap}
+}
+@media(max-height:650px){
+ #reception .deskPrefs,#reception .deskFoot{margin:0}
+ #reception #ideas{display:none}
+ #reception .liveHead{padding-bottom:4px}
+ #reception #deskStatus{min-height:0;margin:6px 0}
+}
+#dialogue:has(.assistant:only-child){justify-content:safe center;align-items:center}
+#dialogue .assistant:only-child{background:none;box-shadow:none;font-size:18px;line-height:1.4;text-align:center;align-self:center;max-width:340px;text-wrap:balance;padding:8px 0}
+#dialogue .assistant:only-child:before{content:"";display:block;width:110px;height:94px;background:url("/ribbon.webp") center/contain no-repeat;margin:0 auto 14px;mix-blend-mode:multiply}
+@media(max-height:740px){
+ #dialogue .assistant:only-child:before{display:none}
+}
+@media(max-width:760px){
+ #reception{height:var(--screenHeight,100dvh)}
+ #reception.typing :is(#ideas,.deskPrefs){display:none}
+ #reception.typing #dialogue{min-height:76px}
+ #reception.typing #dialogue .assistant:only-child:before{display:none}
+ #reception.typing .liveHead{padding:0}
+ #reception.typing #deskStatus{margin-top:4px;min-height:0}
+}

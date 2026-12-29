@@ -1,0 +1,23 @@
+  <div class="wrap" data-call="">
+    <div>
+      <span>NAME · Sample call</span>
+      <h2 >TITLE<br><em>EMPHASIS</em></h2>
+      <p>Hear where the assistant pauses for a person to check the details.</p>
+      <a href="/demo/SLUG/">Try the full demo →</a>
+    </div>
+    <div class="callCard">
+      <audio controls preload="none" src="/sample/AUDIO.mp3" aria-label="NAME"></audio>
+      <div class="callControls" hidden>
+        <button type="button" aria-label="Play sample call">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6 3 21 12 6 21Z"/></svg>
+        </button>
+        <div class="callWave" style="--wave:url(/sample/WAVE.svg)">
+          <input type="range" min="0" step=".1" value="0" aria-label="Position in sample call">
+        </div>
+        <time></time>
+      </div>
+      <ol aria-label="Call transcript">LINES</ol>
+      <small>Synthetic voices · Fictional conversation</small>
+      <small role="status"></small>
+    </div>
+  </div>

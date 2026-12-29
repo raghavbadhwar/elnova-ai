@@ -1,0 +1,92 @@
+/* The original artwork reserves space and remains available without motion. */
+.pathArt,.serviceFrame,.offerTop{position:relative}
+.serviceFrame{display:block;min-width:0;grid-row:1}
+canvas.serviceInk{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+#offersMenu .offerTop canvas.serviceInk{height:clamp(80px,8vw,128px)}
+@media(max-width:1000px){
+  #offersMenu .offerTop canvas.serviceInk{width:60px;height:42px}
+}
+.pathArt.hasInk img{opacity:0;animation:none}
+#offersMenu .offerTop.hasInk img{object-position:200vw 0}
+.traceArt.hasInk{background-image:none}
+@media print{
+  canvas.serviceInk{display:none}
+  .pathArt.hasInk img{opacity:1}
+  #offersMenu .offerTop.hasInk img{object-position:center}
+  .traceArt.hasInk{background-image:var(--line-art)}
+}
+canvas.serviceInk[hidden]{display:none}
+@media(max-width:760px){
+  .pathArt .serviceInk{transform:scale(1.26)}
+}
+@media(prefers-reduced-motion:reduce){
+  canvas.serviceInk{display:none}
+}
+.walkVisual g{cursor:pointer}
+.walkVisual rect{pointer-events:all}
+body .roster .walk [role=group]{justify-content:center}
+body .roster .walk button{padding-inline:12px}
+body .roster .walk p{max-width:58ch;margin-inline:auto;text-wrap:pretty}
+@media(max-width:600px){
+ body .roster .walk [role=group]{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+ body .roster .walk button{grid-column:span 2;padding-inline:2px;font-size:13px}
+ body .roster .walk button:nth-child(n+4){grid-column:span 3}
+ body .roster .walk p{min-height:7.5em}
+}
+body .walkVisual g:not(.isStep){opacity:1;color:color-mix(in srgb,currentColor 75%,white)}
+@media(min-width:1100px){
+ body .roster .walk [role=group]{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:460px;margin:auto}
+ body .roster .walk button{padding-inline:2px;font-size:14px}
+}
+.walk .caseChoice{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px;padding-block:12px;border-block:1px solid #1d254519;font:500 14px/1.4 var(--sans)}
+.walk .caseChoice select{width:100%;min-width:0;font:400 16px var(--sans);padding:10px;border:1px solid #c7cdd8;background:white;color:#19213b;border-radius:9px;min-height:44px}
+.walk .caseRecord{display:block;margin:8px 0;color:var(--family,#274390);font:500 13px/1.4 var(--mono)}
+.walk .walkVisual{touch-action:pan-y pinch-zoom}
+@media(max-width:900px){
+ .walk .caseChoice{grid-template-columns:100%;gap:6px}
+ .walk .caseChoice select{white-space:normal;height:auto}
+}
+
+/* Each walkthrough opens a different working record on the same stage. */
+.walk .caseProof{
+  margin:18px auto 0;max-width:520px;padding:15px 18px 0;
+  background:#fff;border:1px solid #14234b24;border-radius:13px;
+  font:400 14px/1.45 var(--sans);color:#33425a;
+  font-variant-numeric:tabular-nums;touch-action:pan-y pinch-zoom;
+}
+.caseProof .proofTop,.caseProof .proofTiming{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 12px
+}
+.caseProof .proofTop{font-weight:500;color:var(--family);margin-bottom:8px}
+.caseProof .proofTop strong,.caseProof .proofLine strong{font:600 14px/1.4 var(--sans);color:#172339}
+.caseProof .proofVoice{
+  height:36px;display:flex;align-items:center;justify-content:space-between;
+  mask-image:linear-gradient(to right,#000 var(--progress),#0003 var(--progress))
+}
+.caseProof .proofVoice i{width:1.15%;border-radius:6px;background:var(--family)}
+.caseProof .proofTiming{font:12px/1.4 var(--mono);margin:0 0 10px;color:#485875}
+.caseProof .proofLine{display:grid;grid-template-columns:1.05fr 1fr auto;gap:4px;padding:5px 0}
+.caseProof .proofLine[data-mismatch]{border-top:1px dashed #aeb7c8;margin:4px 0}
+.caseProof .proofLine[data-mismatch=true] strong{color:#95370d}
+body .walk .caseProof blockquote{
+  font:400 16px/1.45 var(--sans);letter-spacing:-.01em;color:#1f2f50;
+  margin:14px 0;padding:0 0 0 14px;border-inline-start:2px solid var(--family)
+}
+body .walk .caseProof details{padding:0;margin:0;border:0;border-top:1px solid #d9dee7}
+body .walk .caseProof details summary{
+  font:500 14px/1.4 var(--sans);color:var(--family);letter-spacing:0;
+  min-height:44px;padding:10px 0;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:6px
+}
+body .walk .caseProof summary:after{content:'+';font:500 20px/1 var(--sans)}
+body .walk .caseProof details[open] summary:after{content:'−';transform:none}
+.caseProof details>div{padding-bottom:14px}
+.proofDialogue div{max-width:90%;padding:10px 12px;border-radius:12px 12px 12px 2px;background:#f2f4f8}
+.proofDialogue div+div{margin:8px 0 0 auto;background:#e6efff;border-radius:12px 12px 2px}
+.proofDialogue b{display:block;font-weight:600;margin-bottom:3px}
+@media(max-width:600px){
+ body .roster .walk .caseProof{padding:12px 11px 0;font-size:13px;margin-top:12px}
+ body .roster .walk .proofLine strong{font-size:13px}
+ body .roster .walk .caseChoice{padding-block:8px}
+ body .roster .walk p{min-height:0;margin-top:12px}
+ body .roster .walk [role=group]{touch-action:pan-y pinch-zoom}
+}

@@ -1,0 +1,21 @@
+.p1 .mast .object{animation:none;pointer-events:none}
+.p1 .mast .object::after,.glass-active .contact::before{display:none}
+.p1 .mast .object img{transform:none}
+.glass-active .mast .object{mix-blend-mode:normal}
+.glass-active .mast .object img{visibility:hidden}
+.glass-active .mast .object::before{
+  content:'';position:absolute;bottom:3%;left:7%;right:7%;height:6%;opacity:var(--shade,1);
+  background:radial-gradient(ellipse,#20233c32,transparent 70%);filter:blur(5px)
+}
+.glassJourney{position:fixed;top:0;right:0;z-index:2;pointer-events:none;max-width:none}
+@media(max-width:1120px){
+ .p1.glass-active .contact{padding-bottom:140px}
+}
+@media print{
+ .glassJourney{display:none}
+ .glass-active .mast .object img{visibility:visible}
+}
+.siteEnd .motionToggle{font:inherit;min-height:44px;color:inherit;background:none;border:0;padding:0}
+.siteEnd .motionToggle:hover{text-decoration:underline;text-underline-offset:4px}
+html[data-motion="paused"] body :is(.pathArt img,.offerTop img,.footSignature,.traceArt,.object,.object img){animation:none;transition:none}
+@media print{.motionToggle,#stillMotion{display:none}}
